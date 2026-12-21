@@ -41,3 +41,5 @@ footer{padding:2rem 0;border-top:1px solid var(--line);font-size:.9rem;color:var
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 @media (max-width:640px){nav a:not(.btn){display:none}}
 @media print{.top,.cta-row,nav{display:none}section{padding:1rem 0}}
+
+.tablewrap{overflow-x:auto}.prices{border-collapse:collapse;width:100%;background:#fff;margin:.5rem 0}.prices th,.prices td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}.prices th{font-family:system-ui,sans-serif;font-size:.85rem;background:var(--band)}.prices td:first-child{font-weight:600;font-family:system-ui,sans-serif;font-size:.95rem}.prices td:last-child{white-space:nowrap;font-family:system-ui,sans-serif;font-weight:600}
