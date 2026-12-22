@@ -1,15 +1,21 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<title>Mis ik regelingen of toeslagen? | Rustig geregeld</title><link rel="stylesheet" href="style.css">
+<title>Mis ik regelingen of toeslagen? | Rustig geregeld</title><link rel="stylesheet" href="stijl.css">
 <style>table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}th{font-family:system-ui,sans-serif;font-size:.85rem}.b{text-align:center;font-size:1.4rem;width:4.5rem}@media print{html{font-size:95%}.btn{display:none}}</style></head>
 <body>
-<header class="top"><div class="wrap top-in"><a class="logo" href="index.html">Rustig geregeld <span>Administratie en geldzaken op orde</span></a><nav><a href="index.html#hulpmiddelen">Terug naar de hulpmiddelen</a></nav></div></header>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html">Rustig geregeld<span>Hulp bij post, administratie en geldzaken</span></a>
+    <button class="groter" type="button" id="groter" aria-pressed="false">Tekst groter</button>
+  </div>
+  <nav class="wrap menu" aria-label="Hoofdmenu"><a href="index.html">Home</a><a href="hulp.html">Waarmee ik help</a><a href="prijzen.html">Prijzen</a><a href="over.html">Over mij</a><a href="hulpmiddelen.html">Gratis hulpmiddelen</a><a href="contact.html">Contact</a></nav>
+</header>
 <main><section><div class="wrap">
 <h1>Mis ik regelingen of toeslagen?</h1>
 <p class="lead">Een korte check voor uzelf of voor uw vader of moeder. Zet een kruisje. Het kost u drie minuten.</p>
 <p><a class="btn" href="javascript:window.print()">Print deze lijst</a></p>
-<table><thead><tr><th>Vraag</th><th>Ja</th><th>Nee</th><th>Weet ik niet</th></tr></thead><tbody>
+<div class="tw"><table><thead><tr><th>Vraag</th><th>Ja</th><th>Nee</th><th>Weet ik niet</th></tr></thead><tbody>
 <tr><td>1. Krijg ik <strong>zorgtoeslag</strong>, en klopt het bedrag nog bij mijn inkomen van dit jaar?</td><td class="b">☐</td><td class="b">☐</td><td class="b">☐</td></tr>
 <tr><td>2. Huur ik, en krijg ik <strong>huurtoeslag</strong>?</td><td class="b">☐</td><td class="b">☐</td><td class="b">☐</td></tr>
 <tr><td>3. Heb ik ooit <strong>kwijtschelding van gemeentelijke belastingen</strong> of waterschapsbelasting aangevraagd?</td><td class="b">☐</td><td class="b">☐</td><td class="b">☐</td></tr>
@@ -20,11 +26,15 @@
 <tr><td>8. Is mijn <strong>zorgverzekering</strong> nog de beste keuze voor mij, inclusief een eventuele collectieve verzekering via de gemeente?</td><td class="b">☐</td><td class="b">☐</td><td class="b">☐</td></tr>
 <tr><td>9. Heb ik mijn <strong>belastingaangifte</strong> van vorig jaar gedaan en nagekeken op aftrekposten?</td><td class="b">☐</td><td class="b">☐</td><td class="b">☐</td></tr>
 <tr><td>10. Weet ik waar mijn belangrijke papieren liggen en wanneer ik op een brief moet reageren?</td><td class="b">☐</td><td class="b">☐</td><td class="b">☐</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p><strong>Twee keer of vaker "weet ik niet"?</strong> Dan loopt u misschien geld mis, of mist u een termijn.</p>
 <p><strong>Zo kan ik helpen:</strong> in een startbezoek bij u thuis lopen we deze lijst samen na. U logt zelf in en vraagt zelf aan; ik help u stap voor stap. U betaalt pas na afloop.</p>
 <p><strong>Liever gratis hulp?</strong> Sociaal Raadslieden, de Formulierenbrigade en het Sociaal Team in uw gemeente helpen ook.</p>
 <p class="note">Deze check is een hulpmiddel en geen advies. Of u recht heeft op een regeling, hangt af van uw situatie en wordt bepaald door de instantie zelf.</p>
 <p>Rustig geregeld, een dienst van Harmzorg · Harm Begeman · <a href="mailto:info@rustiggeregeld.nl">info@rustiggeregeld.nl</a> · rustiggeregeld.nl · KvK 93595050</p>
 </div></section></main>
+<script>
+(function(){var b=document.getElementById('groter'),k='rg-groot';function zet(a){document.documentElement.classList.toggle('groot',a);b.setAttribute('aria-pressed',a);b.textContent=a?'Tekst normaal':'Tekst groter';}
+var a=false;try{a=localStorage.getItem(k)==='1'}catch(e){}zet(a);b.addEventListener('click',function(){a=!a;zet(a);try{localStorage.setItem(k,a?'1':'0')}catch(e){}});})();
+</script>
 </body></html>

@@ -1,14 +1,20 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<title>Jaarkalender: wat komt er wanneer? | Rustig geregeld</title><link rel="stylesheet" href="style.css"><style>table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}th{font-family:system-ui,sans-serif;font-size:.85rem}@media print{.btn{display:none}}</style></head>
+<title>Jaarkalender: wat komt er wanneer? | Rustig geregeld</title><link rel="stylesheet" href="stijl.css"><style>table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}th{font-family:system-ui,sans-serif;font-size:.85rem}@media print{.btn{display:none}}</style></head>
 <body>
-<header class="top"><div class="wrap top-in"><a class="logo" href="index.html">Rustig geregeld <span>Administratie en geldzaken op orde</span></a><nav><a href="index.html#hulpmiddelen">Terug naar de hulpmiddelen</a></nav></div></header>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html">Rustig geregeld<span>Hulp bij post, administratie en geldzaken</span></a>
+    <button class="groter" type="button" id="groter" aria-pressed="false">Tekst groter</button>
+  </div>
+  <nav class="wrap menu" aria-label="Hoofdmenu"><a href="index.html">Home</a><a href="hulp.html">Waarmee ik help</a><a href="prijzen.html">Prijzen</a><a href="over.html">Over mij</a><a href="hulpmiddelen.html">Gratis hulpmiddelen</a><a href="contact.html">Contact</a></nav>
+</header>
 <main><section><div class="wrap">
 <h1>Wat komt er wanneer?</h1>
 <p class="lead">Elke maand speelt er iets in uw administratie. Met deze jaarkalender weet u wat u kunt verwachten, met één tip per maand.</p>
 <p><a class="btn" href="javascript:window.print()">Print deze kalender</a></p>
-<table><thead><tr><th>Maand</th><th>Wat er speelt</th><th>Tip</th></tr></thead><tbody>
+<div class="tw"><table><thead><tr><th>Maand</th><th>Wat er speelt</th><th>Tip</th></tr></thead><tbody>
 <tr><td><strong>Januari</strong></td><td>Jaaropgaven, nieuwe toeslagbedragen, nieuwe zorgpolis</td><td>Bewaar uw jaaropgaven op één plek: u heeft ze nodig voor de aangifte.</td></tr>
 <tr><td><strong>Februari</strong></td><td>Gemeentelijke aanslagen; kwijtschelding</td><td>Laag inkomen? Vraag kwijtschelding van gemeentelijke belastingen aan.</td></tr>
 <tr><td><strong>Maart</strong></td><td>Start aangifte inkomstenbelasting</td><td>Aangifte vóór 1 mei? Zo bereidt u zich voor.</td></tr>
@@ -21,8 +27,12 @@
 <tr><td><strong>Oktober</strong></td><td>Maand van de geldzaken / oplichting</td><td>Zo herkent u een nep-sms van 'de bank'.</td></tr>
 <tr><td><strong>November</strong></td><td>Mantelzorgdag (10 nov), zorgverzekering overstappen</td><td>Mantelzorger? Vraag de mantelzorgwaardering aan bij de gemeente.</td></tr>
 <tr><td><strong>December</strong></td><td>Overstappen zorgverzekering (vóór 31 dec), energiecontract</td><td>Nog passend verzekerd? Vergelijk samen, u kiest zelf.</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p class="note">Deze uitleg is een hulpmiddel in gewone taal en geen advies voor uw persoonlijke situatie.</p>
 <p>Rustig geregeld, een dienst van Harmzorg · <a href="mailto:info@rustiggeregeld.nl">info@rustiggeregeld.nl</a></p>
 </div></section></main>
+<script>
+(function(){var b=document.getElementById('groter'),k='rg-groot';function zet(a){document.documentElement.classList.toggle('groot',a);b.setAttribute('aria-pressed',a);b.textContent=a?'Tekst normaal':'Tekst groter';}
+var a=false;try{a=localStorage.getItem(k)==='1'}catch(e){}zet(a);b.addEventListener('click',function(){a=!a;zet(a);try{localStorage.setItem(k,a?'1':'0')}catch(e){}});})();
+</script>
 </body></html>

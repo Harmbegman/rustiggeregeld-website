@@ -1,9 +1,15 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<title>Privacyverklaring | Rustig geregeld</title><link rel="stylesheet" href="style.css"></head>
+<title>Privacyverklaring | Rustig geregeld</title><link rel="stylesheet" href="stijl.css"></head>
 <body>
-<header class="top"><div class="wrap top-in"><a class="logo" href="index.html">Rustig geregeld <span>Administratie en geldzaken op orde</span></a></div></header>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html">Rustig geregeld<span>Hulp bij post, administratie en geldzaken</span></a>
+    <button class="groter" type="button" id="groter" aria-pressed="false">Tekst groter</button>
+  </div>
+  <nav class="wrap menu" aria-label="Hoofdmenu"><a href="index.html">Home</a><a href="hulp.html">Waarmee ik help</a><a href="prijzen.html">Prijzen</a><a href="over.html">Over mij</a><a href="hulpmiddelen.html">Gratis hulpmiddelen</a><a href="contact.html">Contact</a></nav>
+</header>
 <main><section><div class="wrap">
 <p class="eyebrow">Concept · nog laten controleren</p>
 <h1>Privacyverklaring</h1>
@@ -22,4 +28,8 @@
 <p>Contact: Rustig geregeld (Harmzorg), Melis Stokestraat 20, 3702 BM Zeist · info@rustiggeregeld.nl · KvK 93595050</p>
 </div></section></main>
 <footer><div class="wrap foot"><p><a href="index.html">Terug naar de startpagina</a></p></div></footer>
+<script>
+(function(){var b=document.getElementById('groter'),k='rg-groot';function zet(a){document.documentElement.classList.toggle('groot',a);b.setAttribute('aria-pressed',a);b.textContent=a?'Tekst normaal':'Tekst groter';}
+var a=false;try{a=localStorage.getItem(k)==='1'}catch(e){}zet(a);b.addEventListener('click',function(){a=!a;zet(a);try{localStorage.setItem(k,a?'1':'0')}catch(e){}});})();
+</script>
 </body></html>
