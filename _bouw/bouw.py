@@ -1,11 +1,49 @@
+"""Bouwt de zes hoofdpagina's, de vragenlijst en stijl.css van rustiggeregeld.nl.
+Gebruik: python3 _bouw/bouw.py  (teksten hier aanpassen, niet in de html)."""
 import os
-OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','')
-os.makedirs(OUT,exist_ok=True)
-# Genereert index, hulp, prijzen, over, hulpmiddelen, contact en stijl.css in de hoofdmap van de repo.
-NAV=[('index.html','Home'),('hulp.html','Waarmee ik help'),('prijzen.html','Prijzen'),('over.html','Over mij'),('hulpmiddelen.html','Gratis hulpmiddelen'),('contact.html','Contact')]
-def page(fn,title,desc,body):
-    nav=''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{t}</a>' for h,t in NAV)
-    html=f'''<!DOCTYPE html>
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '')
+NAV = [('index.html', 'Home'), ('hulp.html', 'Waarmee ik help'), ('prijzen.html', 'Prijzen'),
+       ('over.html', 'Over mij'), ('hulpmiddelen.html', 'Gratis hulpmiddelen'), ('contact.html', 'Contact')]
+
+# ---------- beeld (eigen tekeningen, geen externe bestanden) ----------
+TAFEL = '''<svg class="tekening" viewBox="0 0 520 400" role="img" aria-label="Tekening van een keukentafel met een opgeruimde map, post en twee koppen koffie">
+<ellipse cx="260" cy="205" rx="250" ry="190" fill="#d9ecf8"/>
+<rect x="330" y="40" width="130" height="150" rx="10" fill="#fff" stroke="#9cc4df" stroke-width="5"/>
+<line x1="395" y1="40" x2="395" y2="190" stroke="#9cc4df" stroke-width="5"/><line x1="330" y1="115" x2="460" y2="115" stroke="#9cc4df" stroke-width="5"/>
+<circle cx="428" cy="78" r="17" fill="#ffd27a"/>
+<path d="M92 150c0-34 14-60 34-60s34 26 34 60z" fill="#7fb98f"/><path d="M126 96v54" stroke="#4f8f63" stroke-width="4"/>
+<path d="M100 150h52l-7 44h-38z" fill="#e58f5a"/>
+<rect x="40" y="250" width="440" height="26" rx="13" fill="#c9966b"/>
+<rect x="70" y="276" width="20" height="100" rx="8" fill="#b07f55"/><rect x="430" y="276" width="20" height="100" rx="8" fill="#b07f55"/>
+<path d="M170 250l14-78h150l14 78z" fill="#2f6f9f"/><path d="M190 240l10-58h118l10 58z" fill="#fff"/>
+<line x1="212" y1="198" x2="306" y2="198" stroke="#9cc4df" stroke-width="5" stroke-linecap="round"/><line x1="209" y1="214" x2="309" y2="214" stroke="#9cc4df" stroke-width="5" stroke-linecap="round"/><line x1="206" y1="230" x2="280" y2="230" stroke="#9cc4df" stroke-width="5" stroke-linecap="round"/>
+<circle cx="322" cy="187" r="13" fill="#3f9d6b"/><path d="M315 187l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="62" y="216" width="84" height="34" rx="5" fill="#fff" stroke="#9cc4df" stroke-width="4"/><path d="M64 219l40 19 40-19" stroke="#9cc4df" stroke-width="4" fill="none"/>
+<rect x="74" y="202" width="84" height="14" rx="4" fill="#ffe3b0"/>
+<path d="M372 212h44v24a14 14 0 0 1-14 14h-16a14 14 0 0 1-14-14z" fill="#fff" stroke="#1d4e79" stroke-width="4"/><path d="M416 220h8a9 9 0 0 1 0 18h-8" fill="none" stroke="#1d4e79" stroke-width="4"/>
+<path d="M386 200c-5-7 5-9 0-16M402 200c-5-7 5-9 0-16" stroke="#9cc4df" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M440 222h34v18a10 10 0 0 1-10 10h-14a10 10 0 0 1-10-10z" fill="#ffe3b0" stroke="#1d4e79" stroke-width="4"/>
+</svg>'''
+
+def icoon(pad):
+    return f'<svg class="icoon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#d9ecf8"/>{pad}</svg>'
+I_POST = icoon('<rect x="11" y="15" width="26" height="18" rx="3" fill="#fff" stroke="#1d4e79" stroke-width="2.5"/><path d="M12 17l12 9 12-9" fill="none" stroke="#1d4e79" stroke-width="2.5"/>')
+I_GELD = icoon('<circle cx="24" cy="24" r="12" fill="#fff" stroke="#1d4e79" stroke-width="2.5"/><path d="M28 19a6 6 0 1 0 0 10M17 22h8M17 26h8" fill="none" stroke="#1d4e79" stroke-width="2.5" stroke-linecap="round"/>')
+I_DIGI = icoon('<rect x="13" y="13" width="22" height="16" rx="2" fill="#fff" stroke="#1d4e79" stroke-width="2.5"/><path d="M9 34h30" stroke="#1d4e79" stroke-width="2.5" stroke-linecap="round"/>')
+I_BEL = icoon('<path d="M17 12h5l2 7-4 2a12 12 0 0 0 7 7l2-4 7 2v5c0 2-2 3-4 3-10-1-18-9-19-19 0-2 1-3 4-3z" fill="#fff" stroke="#1d4e79" stroke-width="2.5" stroke-linejoin="round"/>')
+I_HART = icoon('<path d="M24 35s-11-7-11-15a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 8-11 15-11 15z" fill="#fff" stroke="#1d4e79" stroke-width="2.5" stroke-linejoin="round"/>')
+I_MAP = icoon('<path d="M11 17a2 2 0 0 1 2-2h8l3 3h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2z" fill="#fff" stroke="#1d4e79" stroke-width="2.5" stroke-linejoin="round"/>')
+I_SLOT = icoon('<rect x="14" y="22" width="20" height="14" rx="3" fill="#fff" stroke="#1d4e79" stroke-width="2.5"/><path d="M18 22v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#1d4e79" stroke-width="2.5"/>')
+I_HUIS = icoon('<path d="M12 24l12-11 12 11v12H12z" fill="#fff" stroke="#1d4e79" stroke-width="2.5" stroke-linejoin="round"/><rect x="21" y="27" width="6" height="9" fill="#1d4e79"/>')
+I_PAPIER = icoon('<path d="M15 11h13l6 6v20H15z" fill="#fff" stroke="#1d4e79" stroke-width="2.5" stroke-linejoin="round"/><path d="M19 22h10M19 27h10M19 32h6" stroke="#1d4e79" stroke-width="2.5" stroke-linecap="round"/>')
+I_KLOK = icoon('<circle cx="24" cy="24" r="12" fill="#fff" stroke="#1d4e79" stroke-width="2.5"/><path d="M24 17v8l5 3" fill="none" stroke="#1d4e79" stroke-width="2.5" stroke-linecap="round"/>')
+
+GOLF = '<svg class="golf" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c200 40 400-30 600 0s400 30 600 0v30H0z" fill="currentColor"/></svg>'
+
+
+def page(fn, title, desc, body, extra=''):
+    nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == fn else ""}>{t}</a>' for h, t in NAV)
+    html = f'''<!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
@@ -36,140 +74,141 @@ def page(fn,title,desc,body):
 <script>
 (function(){{var b=document.getElementById('groter'),k='rg-groot';function zet(a){{document.documentElement.classList.toggle('groot',a);b.setAttribute('aria-pressed',a);b.textContent=a?'Tekst normaal':'Tekst groter';}}
 var a=false;try{{a=localStorage.getItem(k)==='1'}}catch(e){{}}zet(a);b.addEventListener('click',function(){{a=!a;zet(a);try{{localStorage.setItem(k,a?'1':'0')}}catch(e){{}}}});}})();
-</script>
+</script>{extra}
 </body>
 </html>'''
-    open(OUT+fn,'w').write(html)
+    open(OUT + fn, 'w').write(html)
 
-CTA='''<section class="cta"><div class="wrap smal">
+
+CTA = f'''<section class="cta"><div class="wrap cta-in">
+<div>
 <h2>Zullen we kennismaken?</h2>
 <p>Het eerste gesprek is gratis en verplicht u tot niets. U krijgt binnen twee werkdagen antwoord.</p>
+</div>
 <p><a class="knop" href="kennismaking.html">Vraag een gratis kennismaking aan</a></p>
 </div></section>'''
 
-page('index.html','Hulp bij post, administratie en geldzaken, bij u thuis','Rustige hulp aan huis in Zeist en omgeving bij post, administratie, geldzaken en digitale zaken. U houdt zelf de regie.',f'''
-<section class="hero"><div class="wrap smal">
+# ---------- Home ----------
+page('index.html', 'Hulp bij post, administratie en geldzaken, bij u thuis', 'Rustige hulp aan huis in Zeist en omgeving bij post, administratie, geldzaken en digitale zaken. U houdt zelf de regie.', f'''
+<section class="hero"><div class="wrap hero-in">
+<div>
+<p class="label">Zeist en omgeving · bij u thuis</p>
 <h1>Rust in uw post, administratie en geldzaken</h1>
-<p class="groot-tekst">Ik kom bij u thuis en we regelen het samen, in uw tempo. U houdt zelf de regie.</p>
+<p class="groot-tekst">Ik kom bij u thuis, met tijd en aandacht. We zetten een kop koffie, pakken de stapel erbij en regelen het samen, in uw tempo. U houdt zelf de regie.</p>
 <p><a class="knop" href="kennismaking.html">Vraag een gratis kennismaking aan</a></p>
-<p class="klein">Zeist en omgeving · overdag en 's avonds · antwoord binnen twee werkdagen</p>
+<p class="klein">Overdag en 's avonds · antwoord binnen twee werkdagen</p>
+</div>
+{TAFEL}
 </div></section>
 
-<section><div class="wrap">
-<h2>Voor wie zoekt u hulp?</h2>
+<section class="wit"><div class="wrap">
+<h2 class="midden">Voor wie zoekt u hulp?</h2>
 <div class="keuze">
-  <a class="tegel" href="hulp.html#uzelf"><strong>Voor mijzelf</strong><span>Ik wil overzicht in mijn post, papieren of geldzaken.</span></a>
-  <a class="tegel" href="hulp.html#ouder"><strong>Voor mijn vader of moeder</strong><span>Ik wil dat er iemand rustig meekijkt.</span></a>
-  <a class="tegel" href="hulp.html#mantelzorg"><strong>Ik ben mantelzorger</strong><span>Ik loop vast in aanvragen en loketten.</span></a>
+  <a class="tegel" href="hulp.html#uzelf">{I_HUIS}<strong>Voor mijzelf</strong><span>Ik wil weer overzicht in mijn post, papieren of geldzaken.</span></a>
+  <a class="tegel" href="hulp.html#ouder">{I_HART}<strong>Voor mijn vader of moeder</strong><span>Ik wil dat er iemand rustig meekijkt, ook als ik er zelf niet bij kan zijn.</span></a>
+  <a class="tegel" href="hulp.html#mantelzorg">{I_PAPIER}<strong>Ik ben mantelzorger</strong><span>Ik loop vast in aanvragen en loketten en kan wel wat hulp gebruiken.</span></a>
 </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-<h2>Waarmee ik u help</h2>
-<ul class="lijst">
-  <li><strong>Post en administratie.</strong> Brieven begrijpen, alles op een vaste plek en een vast moment om bij te blijven.</li>
-  <li><strong>Geldzaken.</strong> Een begroting, overzicht van uw vaste lasten en nagaan of u toeslagen of regelingen misloopt.</li>
-  <li><strong>Digitale zaken.</strong> DigiD, online formulieren en veilig internetbankieren. U logt zelf in; ik leg het uit.</li>
-  <li><strong>Regelwerk.</strong> Instanties bellen, aanvragen voorbereiden en afspraken bijhouden.</li>
-</ul>
-<p><a class="link" href="hulp.html">Bekijk alles waarmee ik help</a></p>
+<section class="blauw">{GOLF}<div class="wrap">
+<h2 class="midden">Waarmee ik u help</h2>
+<div class="vier">
+  <div class="kaart">{I_POST}<h3>Post en administratie</h3><p>Samen brieven lezen en begrijpen. Alles krijgt een vaste plek, zodat u het daarna zelf kunt bijhouden.</p></div>
+  <div class="kaart">{I_GELD}<h3>Geldzaken</h3><p>Een helder overzicht van wat er binnenkomt en uitgaat. We kijken ook of u toeslagen of regelingen misloopt.</p></div>
+  <div class="kaart">{I_DIGI}<h3>Digitale zaken</h3><p>DigiD, online formulieren en veilig internetbankieren. U logt zelf in en ik leg het rustig uit.</p></div>
+  <div class="kaart">{I_BEL}<h3>Regelwerk</h3><p>Samen een instantie bellen, een aanvraag voorbereiden of afspraken bijhouden.</p></div>
+</div>
+<p class="midden"><a class="link" href="hulp.html">Bekijk alles waarmee ik help</a></p>
 </div></section>
 
-<section><div class="wrap">
-<h2>Zo werkt het</h2>
-<ol class="stappen">
-  <li><strong>Gratis kennismaking.</strong> U beantwoordt een paar korte vragen. Daarna bel of mail ik u, en zeg ik eerlijk of ik u kan helpen.</li>
-  <li><strong>We spreken af wat we doen.</strong> U krijgt vooraf op papier wat we gaan doen, hoe lang het duurt en wat het kost.</li>
-  <li><strong>Bezoek bij u thuis.</strong> We beginnen met wat haast heeft en regelen het samen.</li>
-  <li><strong>U houdt overzicht.</strong> U krijgt op papier wat er geregeld is. Een week later bel ik u na.</li>
+<section class="wit"><div class="wrap">
+<h2 class="midden">Zo werkt het</h2>
+<ol class="stappen rij">
+  <li><h3>Gratis kennismaking</h3><p>U beantwoordt een paar korte vragen. Daarna bel of mail ik u, en zeg ik eerlijk of ik u kan helpen.</p></li>
+  <li><h3>Heldere afspraak</h3><p>U krijgt vooraf op papier wat we gaan doen, hoe lang het duurt en wat het kost.</p></li>
+  <li><h3>Bezoek bij u thuis</h3><p>We beginnen met wat haast heeft en regelen het samen, stap voor stap.</p></li>
+  <li><h3>U houdt overzicht</h3><p>U krijgt op papier wat er geregeld is. Een week later bel ik u om te horen hoe het gaat.</p></li>
 </ol>
-<p>De meeste mensen beginnen met een bezoek van 2 uur voor € 150. Is er meer uit te zoeken, dan past een eerste bezoek van 3 uur voor € 225 beter. <a class="link" href="prijzen.html">Bekijk alle prijzen</a></p>
+<p class="midden">De meeste mensen beginnen met een bezoek van 2 uur voor € 150. <a class="link" href="prijzen.html">Bekijk de prijzen</a></p>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="warm"><div class="wrap duo">
+<div>
 <h2>Veilig en vertrouwd</h2>
-<ul class="vink">
-  <li>Ik raak uw geld, bankpas en wachtwoorden niet aan.</li>
-  <li>Een familielid is welkom bij het eerste bezoek.</li>
-  <li>Vaste prijs vooraf, op papier. Geen verrassingen achteraf.</li>
-  <li>Verklaring Omtrent het Gedrag en een onafhankelijke klachtenregeling.</li>
-</ul>
-<p><a class="link" href="over.html">Lees meer over mij en mijn werkwijze</a></p>
+<p>U laat iemand binnen bij uw post en uw geldzaken. Dan wilt u zeker weten dat het goed zit. Daarom raak ik uw geld, bankpas en wachtwoorden nooit aan, en is een familielid altijd welkom bij het eerste bezoek.</p>
+<p>U weet vooraf wat het kost. Ik heb een Verklaring Omtrent het Gedrag en ben aangesloten bij een onafhankelijke klachtenregeling.</p>
+<p><a class="link" href="over.html">Maak kennis met Harm</a></p>
+</div>
+<blockquote>“Als er maandag geen antwoord is, bel ik zelf de verhuurder. De brief zit voorin de blauwe map en de afspraak staat in mijn agenda.”<cite>Zo kan het er na een bezoek uitzien</cite></blockquote>
 </div></section>
 {CTA}''')
 
-page('hulp.html','Waarmee ik help','Hulp bij post, administratie, budgetteren, toeslagen, digitale zaken, pgb en regelwerk voor mantelzorgers.',f'''
-<section><div class="wrap smal">
+# ---------- Waarmee ik help ----------
+page('hulp.html', 'Waarmee ik help', 'Hulp bij post, administratie, budgetteren, toeslagen, digitale zaken, pgb en regelwerk voor mantelzorgers.', f'''
+<section class="kop"><div class="wrap smal">
 <h1>Waarmee ik help</h1>
-<p class="groot-tekst">Alles wat met papieren, geld en instanties te maken heeft. Klein of groot, eenmalig of vaker.</p>
+<p class="groot-tekst">Alles wat met papieren, geld en instanties te maken heeft. Klein of groot, één keer of vaker. We doen het samen, zodat u het daarna zelf weer kunt.</p>
 </div></section>
 
-<section class="band" id="uzelf"><div class="wrap">
+<section class="wit" id="uzelf"><div class="wrap">
 <h2>Voor uzelf</h2>
 <div class="blokken">
-  <div><h3>Administratie op orde</h3><p>Post en brieven uitzoeken, een overzichtelijk systeem thuis, en een vast moment in de week zodat het bijblijft.</p></div>
-  <div><h3>Budgetteren</h3><p>Samen een begroting maken, inzicht in uw vaste lasten, een betaalritme en potjes die werken.</p></div>
-  <div><h3>Toeslagen en regelingen</h3><p>We lopen na of u geld misloopt, zoals zorgtoeslag, huurtoeslag of kwijtschelding van gemeentebelasting. U vraagt zelf aan; ik help u erbij.</p></div>
-  <div><h3>Achterstanden</h3><p>Achterstanden overzichtelijk maken en samen een betalingsregeling voorbereiden die u zelf aanvraagt.</p></div>
-  <div><h3>Digitaal en veilig</h3><p>DigiD, online formulieren, Mijn Belastingdienst en veilig internetbankieren. Ook: oplichting leren herkennen.</p></div>
-  <div><h3>Afspraken en weekstructuur</h3><p>Instanties bellen, afspraken bijhouden en een planning die u zelf kunt volhouden.</p></div>
-  <div><h3>Mijn belangrijke papieren</h3><p>Eén map met polissen, contracten, vaste lasten en contactpersonen. Zo weet uw familie waar alles ligt.</p></div>
-  <div><h3>Pgb-administratie</h3><p>Zorgovereenkomsten, declaraties en brieven van de SVB of het zorgkantoor. U blijft zelf budgethouder.</p></div>
+  <div class="kaart">{I_POST}<h3>Administratie op orde</h3><p>We zoeken uw post en brieven uit en maken een overzichtelijk systeem. Met een vast moment in de week blijft u daarna bij.</p></div>
+  <div class="kaart">{I_GELD}<h3>Budgetteren</h3><p>Samen maken we een begroting. U ziet uw vaste lasten, krijgt een betaalritme en potjes die voor u werken.</p></div>
+  <div class="kaart">{I_PAPIER}<h3>Toeslagen en regelingen</h3><p>We lopen na of u geld misloopt, zoals zorgtoeslag, huurtoeslag of kwijtschelding. U vraagt zelf aan en ik help u erbij.</p></div>
+  <div class="kaart">{I_KLOK}<h3>Achterstanden</h3><p>We brengen achterstanden rustig in beeld en bereiden een betalingsregeling voor, die u zelf aanvraagt.</p></div>
+  <div class="kaart">{I_DIGI}<h3>Digitaal en veilig</h3><p>DigiD, online formulieren, Mijn Belastingdienst en veilig internetbankieren. U leert ook oplichting herkennen.</p></div>
+  <div class="kaart">{I_BEL}<h3>Afspraken en weekstructuur</h3><p>Samen bellen met instanties, afspraken bijhouden en een planning maken die u zelf kunt volhouden.</p></div>
+  <div class="kaart">{I_MAP}<h3>Mijn belangrijke papieren</h3><p>Eén map met uw polissen, contracten, vaste lasten en contactpersonen. Zo weet ook uw familie waar alles ligt.</p></div>
+  <div class="kaart">{I_SLOT}<h3>Pgb-administratie</h3><p>Zorgovereenkomsten, declaraties en brieven van de SVB of het zorgkantoor. U blijft zelf budgethouder.</p></div>
 </div>
 </div></section>
 
-<section id="ouder"><div class="wrap smal">
+<section class="blauw" id="ouder">{GOLF}<div class="wrap duo">
+<div>
 <h2>Voor uw vader of moeder</h2>
-<p>Veel kinderen regelen dit voor een ouder. U woont misschien verder weg of heeft het druk, en u wilt dat iemand rustig meekijkt.</p>
-<ul class="vink">
-  <li>U kunt de kennismaking aanvragen en de factuur betalen.</li>
-  <li>U bent welkom bij het eerste bezoek, ook via beeldbellen.</li>
-  <li>Uw ouder beslist zelf of het bezoek doorgaat en wat er met u wordt gedeeld.</li>
-  <li>Als uw ouder dat wil, krijgt u na elk bezoek een korte update.</li>
-</ul>
-<p>Twijfelt u of het nodig is? Doe samen de <a href="checklist.html">gratis check "Mis ik regelingen of toeslagen?"</a></p>
+<p>Veel kinderen regelen dit voor een ouder. U woont misschien verder weg of heeft het druk, en u wilt dat er iemand rustig meekijkt.</p>
+<p>U kunt de kennismaking aanvragen en de factuur betalen. Bij het eerste bezoek bent u van harte welkom, ook via beeldbellen. Uw vader of moeder beslist zelf of het bezoek doorgaat en wat ik met u deel. Als uw ouder dat wil, krijgt u na elk bezoek een korte update.</p>
+</div>
+<div class="kaart zacht">{I_HART}<h3>Twijfelt u of het nodig is?</h3><p>Doe samen de gratis check "Mis ik regelingen of toeslagen?". Tien vragen, drie minuten.</p><p><a class="link" href="checklist.html">Open de checklist</a></p></div>
 </div></section>
 
-<section class="band" id="mantelzorg"><div class="wrap smal">
+<section class="wit" id="mantelzorg"><div class="wrap duo">
+<div>
 <h2>Voor mantelzorgers</h2>
-<p>Zorgt u voor een naaste? Ik regel het papierwerk met u, zodat u tijd overhoudt om te zorgen.</p>
-<ul class="vink">
-  <li>Een Wmo-melding en het keukentafelgesprek voorbereiden. Ik ga mee als u dat wilt.</li>
-  <li>Een aanvraag voor langdurige zorg bij het CIZ voorbereiden.</li>
-  <li>Een budgetplan voor een pgb.</li>
-  <li>Een overzicht van wie in de familie wat doet.</li>
-</ul>
-<p>Werkt u naast uw mantelzorg? Vraag uw werkgever of hij deze hulp vergoedt.</p>
-</div></section>
-
-<section><div class="wrap smal">
+<p>Zorgt u voor een naaste? Dan komt er veel papierwerk bij. Ik regel dat met u, zodat u tijd overhoudt om te zorgen.</p>
+<p>Ik help u een Wmo-melding en het keukentafelgesprek voor te bereiden, en ga mee als u dat wilt. Ook bij een aanvraag voor langdurige zorg, een budgetplan voor een pgb of een overzicht van wie in de familie wat doet, kunt u op mij rekenen.</p>
+<p class="tip">Werkt u naast uw mantelzorg? Vraag uw werkgever of hij deze hulp vergoedt.</p>
+</div>
+<div>
 <h2>Na een ingrijpende gebeurtenis</h2>
 <p>Na het overlijden van een partner, een scheiding, een verhuizing of een ziekenhuisopname komt er veel tegelijk op u af. We maken samen een lijst en werken die stap voor stap af.</p>
+</div>
+</div></section>
+
+<section class="warm"><div class="wrap smal">
 <h2>Wat ik niet doe</h2>
-<ul class="kruis">
-  <li>Uw geld beheren. Dat doet een bewindvoerder.</li>
-  <li>Schulden regelen met schuldeisers. Dat doet de gemeente; ik help u de weg erheen te vinden.</li>
-  <li>Inloggen met uw DigiD, pincode of wachtwoord. Dat doet u zelf.</li>
-  <li>Advies geven over leningen, verzekeringen of beleggingen.</li>
-</ul>
+<p>Ik beheer geen geld en regel geen schulden met schuldeisers. Dat doen een bewindvoerder en de gemeente, en ik help u graag de weg daarheen te vinden. Ik log nooit in met uw DigiD, pincode of wachtwoord, en ik geef geen advies over leningen, verzekeringen of beleggingen.</p>
 </div></section>
 {CTA}''')
 
-page('prijzen.html','Prijzen','Vaste prijzen voor hulp aan huis: basisbezoek € 150, startbezoek € 225. Vooraf duidelijk wat u krijgt.',f'''
-<section><div class="wrap smal">
+# ---------- Prijzen ----------
+page('prijzen.html', 'Prijzen', 'Vaste prijzen voor hulp aan huis: basisbezoek € 150, startbezoek € 225. Vooraf duidelijk wat u krijgt.', f'''
+<section class="kop"><div class="wrap smal">
 <h1>Prijzen</h1>
 <p class="groot-tekst">Vaste prijzen, vooraf op papier. U zit nergens aan vast: u bepaalt zelf of er een vervolg komt.</p>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="wit"><div class="wrap">
 <div class="prijzen">
-  <div class="prijs"><h2>Kennismaking</h2><p class="bedrag">Gratis</p><p>Een kort gesprek: waar loopt u tegenaan, en past mijn hulp?</p></div>
-  <div class="prijs"><h2>Basisbezoek</h2><p class="bedrag">€ 150 <span>2 uur</span></p><p>Twee uur samen aan de slag met wat u het belangrijkst vindt. Meestal is één zaak dan afgerond. U krijgt een vaste plek voor uw post en een afsprakenblad. Een week later bel ik u na.</p></div>
-  <div class="prijs uit"><h2>Startbezoek</h2><p class="bedrag">€ 225 <span>3 uur</span></p><p>Voor als er meer uit te zoeken is. Hetzelfde als het basisbezoek, plus een overzicht van uw inkomsten en vaste lasten en de check of u toeslagen of regelingen misloopt. Soms verdient het bezoek zich zo terug.</p></div>
+  <div class="prijs"><h2>Kennismaking</h2><p class="bedrag">Gratis</p><p>Een kort gesprek. Waar loopt u tegenaan, en past mijn hulp bij u?</p></div>
+  <div class="prijs"><h2>Basisbezoek</h2><p class="bedrag">€ 150 <span>2 uur</span></p><p>Twee uur samen aan de slag met wat u het belangrijkst vindt. Meestal is één zaak dan afgerond. U houdt een afsprakenblad, en een week later bel ik u na.</p></div>
+  <div class="prijs uit"><p class="strik">Goed begin</p><h2>Startbezoek</h2><p class="bedrag">€ 225 <span>3 uur</span></p><p>Voor als er meer uit te zoeken is. Met een overzicht van uw inkomsten en vaste lasten, en de check of u toeslagen of regelingen misloopt.</p></div>
 </div>
 </div></section>
 
-<section><div class="wrap smal">
+<section class="blauw">{GOLF}<div class="wrap duo">
+<div>
 <h2>Meer mogelijkheden</h2>
 <dl class="tarief">
   <div><dt>Traject "Grip op geld"<span>3 bezoeken van 2 uur</span></dt><dd>€ 420</dd></div>
@@ -180,117 +219,118 @@ page('prijzen.html','Prijzen','Vaste prijzen voor hulp aan huis: basisbezoek €
   <div><dt>Hulp na een ingrijpende gebeurtenis</dt><dd>vanaf € 225</dd></div>
 </dl>
 <p class="klein">Prijzen voor particulieren zijn inclusief btw.</p>
-
-<h2>Wat zit er in de prijs?</h2>
-<ul class="vink">
-  <li>De afgesproken tijd bij u thuis.</li>
-  <li>Mijn voorbereiding en het afsprakenblad dat u houdt.</li>
-  <li>Eén keer nabellen, ongeveer tien minuten.</li>
-  <li>Reiskosten binnen ongeveer 15 kilometer van Zeist. Daarbuiten betaalt u € 15 per bezoek.</li>
-</ul>
-<h2>Wat zit er niet in?</h2>
-<ul class="lijst">
-  <li><strong>Uitloop.</strong> Is er meer tijd nodig, dan overleggen we eerst. Extra tijd kost € 37,50 per half uur, of we maken een nieuwe afspraak.</li>
-  <li><strong>Werk tussen de bezoeken door.</strong> Uitzoekwerk of telefoontjes die ik op uw verzoek buiten het bezoek doe, kosten € 37,50 per half uur. Ik doe dit alleen na overleg.</li>
-  <li><strong>Een uitkomst.</strong> Ik help u met aanvragen en brieven, maar de instantie beslist. Ik kan dus geen toekenning of bedrag beloven.</li>
-</ul>
-
-<h2>Betalen en afzeggen</h2>
-<ul class="lijst">
-  <li><strong>Aanbetaling.</strong> Bij uw eerste afspraak vraag ik een aanbetaling van € 50. Die trek ik af van de factuur.</li>
-  <li><strong>De rest betaalt u na het bezoek</strong>, binnen 14 dagen na de factuur.</li>
-  <li><strong>Afzeggen of verzetten</strong> kan kosteloos tot 24 uur voor de afspraak. Zegt u later af, of bent u niet thuis, dan betaalt u het afgesproken bezoek.</li>
-  <li><strong>Overmacht.</strong> Bij een ziekenhuisopname of een overlijden in uw naaste omgeving reken ik niets.</li>
-</ul>
-<p><a href="voorwaarden.html">Lees de algemene voorwaarden</a></p>
-
-<h2>Heeft u een persoonsgebonden budget (pgb)?</h2>
-<p>Wilt u mijn begeleiding uit een pgb voor langdurige zorg betalen? Neem contact op. We beginnen pas als de hulp binnen uw budget past en de zorgovereenkomst is goedgekeurd.</p>
-
-<h2>Voor werkgevers en organisaties</h2>
-<p>U biedt medewerkers of bewoners een proefdag aan: drie huisbezoeken van 90 minuten voor € 395, exclusief eventuele btw. Deelnemers betalen niets en hun gegevens blijven privé.</p>
-
-<h2>Is betaalde hulp te duur voor u?</h2>
-<p>Dan wijs ik u graag de weg naar gratis hulp, zoals Sociaal Raadslieden of het Sociaal Team van uw gemeente. <a href="hulpmiddelen.html#gratis">Bekijk de gratis hulp</a></p>
-</div></section>
-{CTA}''')
-
-page('over.html','Over mij','Harm Begeman uit Zeist: thuisbegeleider en budgetcoach. Rustig, in uw tempo en zonder oordeel.',f'''
-<section><div class="wrap over">
-<div class="foto" role="img" aria-label="Foto van Harm Begeman volgt">Foto van Harm volgt</div>
-<div>
-<h1>Over mij</h1>
-<p class="groot-tekst">Ik ben Harm Begeman, geboren in 1980 in Utrecht. Ik woon in Zeist en help mensen in Zeist en omgeving.</p>
-<p>Mensen noemen mij rustig en hartelijk. Ik neem de tijd, luister eerst en werk in uw tempo. Ik werk graag volgens een plan, zodat u weet waar u aan toe bent, maar ik ben flexibel als het anders loopt. Wat ik hoor en zie, blijft tussen ons.</p>
-<p>Op latere leeftijd heb ik bewust voor dit werk gekozen. In 2017 volgde ik de opleiding tot budgetcoach bij LearnCare Academy, volgens de norm NEN 8048. In 2022 ben ik de zorg in gegaan als verzorgende, en sinds 2026 werk ik als ambulant begeleider. Daarnaast volg ik de opleiding tot persoonlijk begeleider.</p>
-<p>In mijn werk kom ik dagelijks bij mensen thuis. Ik zie hoe een stapel post, onduidelijke rekeningen of een website waar je niet uitkomt iemand onrust kunnen geven, en hoe opgelucht mensen zijn als het weer geregeld is. Daarom ben ik Rustig geregeld gestart.</p>
-<p>U hoeft zich nergens voor te schamen: bijna iedereen loopt weleens vast in brieven, formulieren en regels. Ik oordeel niet, ik zeg eerlijk wat ik wel en niet voor u kan doen, en ik kom mijn afspraken na.</p>
+</div>
+<div class="kaart wit-kaart">
+<h2>Goed om te weten</h2>
+<p><strong>Wat zit erin.</strong> De afgesproken tijd bij u thuis, een kwartier voorbereiding, het afsprakenblad en één keer nabellen. Reizen in Zeist en tot ongeveer 5 kilometer daarbuiten is inbegrepen.</p>
+<p><strong>Verder weg.</strong> Woont u 5 tot 15 kilometer van Zeist, dan betaalt u € 15 reiskosten per bezoek. Bij een grotere afstand spreken we vooraf een bedrag af.</p>
+<p><strong>Meer tijd nodig.</strong> Dan overleggen we eerst. Extra tijd, of werk dat ik op uw verzoek tussen de bezoeken door doe, kost € 37,50 per half uur.</p>
+<p><strong>Betalen.</strong> Bij uw eerste afspraak vraag ik een aanbetaling van € 50, die van de factuur afgaat. De rest betaalt u binnen 14 dagen na het bezoek.</p>
+<p><strong>Afzeggen.</strong> Dat kan kosteloos tot 24 uur vooraf. Daarna betaalt u het afgesproken bezoek, behalve bij een ziekenhuisopname of overlijden in uw naaste omgeving.</p>
+<p><a class="link" href="voorwaarden.html">Lees de algemene voorwaarden</a></p>
 </div>
 </div></section>
 
-<section class="band"><div class="wrap smal">
-<h2>Mijn vaste afspraken met u</h2>
-<ul class="vink">
-  <li><strong>Ik raak uw geld, bankpas en wachtwoorden niet aan.</strong> U logt zelf in en u betaalt zelf.</li>
-  <li><strong>Een familielid of bekende is welkom</strong> bij de kennismaking en het eerste bezoek.</li>
-  <li><strong>Vaste prijs vooraf, op papier.</strong> Bij de eerste afspraak een aanbetaling van € 50, de rest na het bezoek.</li>
-  <li><strong>Alles blijft bij u thuis.</strong> Ik neem geen post mee en maak geen foto's van uw brieven.</li>
-  <li><strong>Eerlijk advies.</strong> Past gratis hulp beter, dan zeg ik dat.</li>
-  <li><strong>Tijd voor u.</strong> Ik werk met maximaal zes vaste klanten tegelijk.</li>
-</ul>
-<h2>Goed om te weten</h2>
-<ul class="lijst">
-  <li>Verklaring Omtrent het Gedrag voor zorg en welzijn. U mag die inzien.</li>
-  <li>Onafhankelijke klachtenregeling en geschilleninstantie.</li>
-  <li>Beroepsaansprakelijkheidsverzekering.</li>
-  <li>Ingeschreven bij de Kamer van Koophandel onder nummer 93595050.</li>
-  <li>Werkgebied: Zeist, De Bilt, Bunnik, Driebergen-Rijsenburg, Soest en Utrecht-Oost.</li>
-</ul>
+<section class="wit"><div class="wrap drie">
+<div><h2>Een pgb?</h2><p>Wilt u mijn begeleiding uit een persoonsgebonden budget voor langdurige zorg betalen? Neem contact op. We beginnen pas als de hulp binnen uw budget past en de zorgovereenkomst is goedgekeurd.</p></div>
+<div><h2>Werkgever of organisatie?</h2><p>U biedt medewerkers of bewoners een proefdag aan: drie huisbezoeken van 90 minuten voor € 395, exclusief eventuele btw. Deelnemers betalen niets en hun gegevens blijven privé.</p></div>
+<div><h2>Te duur voor u?</h2><p>Dan wijs ik u graag de weg naar gratis hulp, zoals Sociaal Raadslieden of het Sociaal Team van uw gemeente.</p><p><a class="link" href="hulpmiddelen.html#gratis">Bekijk de gratis hulp</a></p></div>
 </div></section>
 {CTA}''')
 
-page('hulpmiddelen.html','Gratis hulpmiddelen','Gratis checklist, uitleg bij lastige brieven, een begroting en een jaarkalender. Plus gratis hulp in Zeist.',f'''
-<section><div class="wrap smal">
+# ---------- Over mij ----------
+page('over.html', 'Over mij', 'Harm Begeman uit Zeist: ambulant begeleider en budgetcoach. Rustig, hartelijk en zonder oordeel.', f'''
+<section class="kop"><div class="wrap over">
+<div class="foto" role="img" aria-label="Foto van Harm Begeman volgt">Foto van Harm volgt</div>
+<div>
+<p class="label">Even voorstellen</p>
+<h1>Ik ben Harm</h1>
+<p class="groot-tekst">Harm Begeman, geboren in 1980 in Utrecht. Ik woon in Zeist en help mensen in Zeist en omgeving.</p>
+<p>Mensen noemen mij rustig en hartelijk. Ik neem de tijd, luister eerst en werk in uw tempo. Ik werk graag volgens een plan, zodat u weet waar u aan toe bent, maar ik ben flexibel als het anders loopt. Wat ik hoor en zie, blijft tussen ons.</p>
+</div>
+</div></section>
+
+<section class="wit"><div class="wrap duo">
+<div>
+<h2>Waarom ik dit doe</h2>
+<p>In mijn werk kom ik dagelijks bij mensen thuis. Ik zie hoe een stapel post, onduidelijke rekeningen of een website waar je niet uitkomt iemand onrust kunnen geven. En ik zie hoe opgelucht mensen zijn als het weer geregeld is. Daarom ben ik Rustig geregeld gestart.</p>
+<p>U hoeft zich nergens voor te schamen. Bijna iedereen loopt weleens vast in brieven, formulieren en regels. Ik oordeel niet, ik zeg eerlijk wat ik wel en niet voor u kan doen, en ik kom mijn afspraken na.</p>
+</div>
+<div>
+<h2>Mijn achtergrond</h2>
+<p>Op latere leeftijd heb ik bewust voor dit werk gekozen. In 2017 volgde ik de opleiding tot budgetcoach bij LearnCare Academy, volgens de norm NEN 8048. In 2022 ben ik de zorg in gegaan als verzorgende, en sinds 2026 werk ik als ambulant begeleider. Daarnaast volg ik de opleiding tot persoonlijk begeleider.</p>
+</div>
+</div></section>
+
+<section class="blauw">{GOLF}<div class="wrap">
+<h2 class="midden">Mijn vaste afspraken met u</h2>
+<div class="vier">
+  <div class="kaart">{I_SLOT}<h3>Uw geld blijft van u</h3><p>Ik raak uw geld, bankpas en wachtwoorden niet aan. U logt zelf in en betaalt zelf.</p></div>
+  <div class="kaart">{I_HART}<h3>Familie is welkom</h3><p>Bij de kennismaking en het eerste bezoek mag er altijd iemand bij zijn die u vertrouwt.</p></div>
+  <div class="kaart">{I_PAPIER}<h3>Alles blijft bij u</h3><p>Ik neem geen post mee en maak geen foto's van uw brieven. U weet vooraf wat het kost.</p></div>
+  <div class="kaart">{I_KLOK}<h3>Tijd voor u</h3><p>Ik werk met maximaal zes vaste klanten tegelijk. Past gratis hulp beter, dan zeg ik dat eerlijk.</p></div>
+</div>
+</div></section>
+
+<section class="wit"><div class="wrap smal">
+<h2>Goed om te weten</h2>
+<p>Ik heb een Verklaring Omtrent het Gedrag voor zorg en welzijn, die u mag inzien. Ik ben aangesloten bij een onafhankelijke klachtenregeling en geschilleninstantie en verzekerd voor beroepsaansprakelijkheid. Rustig geregeld is een dienst van Harmzorg, ingeschreven bij de Kamer van Koophandel onder nummer 93595050.</p>
+<p>Ik werk in Zeist, De Bilt, Bunnik, Driebergen-Rijsenburg, Soest en Utrecht-Oost, overdag en 's avonds.</p>
+</div></section>
+{CTA}''')
+
+# ---------- Gratis hulpmiddelen ----------
+page('hulpmiddelen.html', 'Gratis hulpmiddelen', 'Gratis checklist, uitleg bij lastige brieven, een begroting en een jaarkalender. Plus gratis hulp in Zeist.', f'''
+<section class="kop"><div class="wrap smal">
 <h1>Gratis hulpmiddelen</h1>
 <p class="groot-tekst">Hiermee kunt u vandaag al zelf aan de slag. Printen mag, doorgeven ook.</p>
 </div></section>
-<section class="band"><div class="wrap">
+<section class="wit"><div class="wrap">
 <div class="keuze twee">
-  <a class="tegel" href="checklist.html"><strong>Mis ik regelingen of toeslagen?</strong><span>Tien vragen, drie minuten. Voor uzelf of voor uw vader of moeder.</span></a>
-  <a class="tegel" href="brieven.html"><strong>Uitleg bij lastige brieven</strong><span>Een aanmaning, toeslag terugbetalen of een brief van het CAK.</span></a>
-  <a class="tegel" href="mijn-begroting.pdf"><strong>Mijn begroting per maand</strong><span>Een invulblad om te printen en met pen in te vullen.</span></a>
-  <a class="tegel" href="kalender.html"><strong>Wat komt er wanneer?</strong><span>Een jaarkalender met één tip per maand.</span></a>
+  <a class="tegel" href="checklist.html">{I_PAPIER}<strong>Mis ik regelingen of toeslagen?</strong><span>Tien vragen, drie minuten. Voor uzelf of voor uw vader of moeder.</span></a>
+  <a class="tegel" href="brieven.html">{I_POST}<strong>Uitleg bij lastige brieven</strong><span>Een aanmaning, toeslag terugbetalen of een brief van het CAK.</span></a>
+  <a class="tegel" href="mijn-begroting.pdf">{I_GELD}<strong>Mijn begroting per maand</strong><span>Een invulblad om te printen en met pen in te vullen.</span></a>
+  <a class="tegel" href="kalender.html">{I_KLOK}<strong>Wat komt er wanneer?</strong><span>Een jaarkalender met één tip per maand.</span></a>
 </div>
 </div></section>
-<section id="gratis"><div class="wrap smal">
+<section class="blauw" id="gratis">{GOLF}<div class="wrap">
 <h2>Liever eerst gratis hulp?</h2>
-<p>Niet iedereen heeft betaalde hulp nodig. Gaat het om één formulier, of is uw budget krap? In Zeist kunt u hier terecht. Woont u ergens anders, dan heeft uw gemeente vergelijkbare loketten.</p>
-<ul class="lijst">
-  <li><strong>Eén brief of regeling:</strong> Sociaal Raadslieden Zeist geeft gratis advies.</li>
-  <li><strong>U loopt steeds vast:</strong> Sociaal Team Zeist, 030 69 87 222, maandag tot en met vrijdag van 9.00 tot 17.00 uur.</li>
-  <li><strong>Iemand die met u meegaat:</strong> MEE Dichtbij, 030 264 22 55.</li>
-  <li><strong>Hulp met de computer:</strong> het Informatiepunt Digitale Overheid in de bibliotheek.</li>
-</ul>
+<p class="smal-tekst">Niet iedereen heeft betaalde hulp nodig. Gaat het om één formulier, of is uw budget krap? In Zeist kunt u hier terecht. Woont u ergens anders, dan heeft uw gemeente vergelijkbare loketten.</p>
+<div class="vier">
+  <div class="kaart"><h3>Eén brief of regeling</h3><p>Sociaal Raadslieden Zeist geeft gratis advies.</p></div>
+  <div class="kaart"><h3>U loopt steeds vast</h3><p>Sociaal Team Zeist, 030 69 87 222, op werkdagen van 9.00 tot 17.00 uur.</p></div>
+  <div class="kaart"><h3>Iemand die met u meegaat</h3><p>MEE Dichtbij, 030 264 22 55.</p></div>
+  <div class="kaart"><h3>Hulp met de computer</h3><p>Het Informatiepunt Digitale Overheid in de bibliotheek.</p></div>
+</div>
 </div></section>
 {CTA}''')
 
-page('contact.html','Contact','Vraag een gratis kennismaking aan bij Rustig geregeld. Antwoord binnen twee werkdagen.','''
-<section><div class="wrap smal">
+# ---------- Contact ----------
+page('contact.html', 'Contact', 'Vraag een gratis kennismaking aan bij Rustig geregeld. Antwoord binnen twee werkdagen.', f'''
+<section class="kop"><div class="wrap smal">
 <h1>Kennismaken</h1>
-<p class="groot-tekst">Mail mij gerust. Het eerste gesprek is gratis en verplicht u tot niets.</p>
-<p><a class="knop" href="kennismaking.html">Beantwoord de vragen voor een kennismaking</a></p>
-<p>Dat kost u ongeveer vijf minuten. Zo weet ik vooraf wat er speelt en of ik de juiste hulp voor u ben. Liever gewoon een mail sturen? Dat kan ook: <a href="mailto:info@rustiggeregeld.nl?subject=Kennismaking">info@rustiggeregeld.nl</a></p>
-<ul class="vink">
-  <li>U krijgt binnen twee werkdagen antwoord.</li>
-  <li>Belt u liever? Zet uw telefoonnummer en een handig moment in de mail. Dan bel ik u terug.</li>
-  <li>Neemt u contact op namens uw vader of moeder? Ook dan hoor ik graag van u.</li>
-</ul>
+<p class="groot-tekst">Het eerste gesprek is gratis en verplicht u tot niets. Ik hoor graag wat er speelt.</p>
+</div></section>
+<section class="wit"><div class="wrap duo">
+<div class="kaart zacht">
+<h2>Beantwoord een paar vragen</h2>
+<p>Dat kost u ongeveer vijf minuten. Zo weet ik vooraf wat er speelt en of ik de juiste hulp voor u ben.</p>
+<p><a class="knop" href="kennismaking.html">Naar de vragen</a></p>
+</div>
+<div>
+<h2>Of stuur een mail</h2>
+<p><a class="groot-link" href="mailto:info@rustiggeregeld.nl?subject=Kennismaking">info@rustiggeregeld.nl</a></p>
+<p>U krijgt binnen twee werkdagen antwoord. Belt u liever? Zet uw telefoonnummer en een handig moment in de mail, dan bel ik u terug. Neemt u contact op namens uw vader of moeder? Ook dan hoor ik graag van u.</p>
 <p class="klein">Stuur bij het eerste contact geen brieven, foto's van documenten, wachtwoorden of medische gegevens mee.</p>
-<p>Ik werk met maximaal zes vaste klanten tegelijk. Is mijn agenda vol, dan hoort u eerlijk wanneer ik weer ruimte heb.</p>
+</div>
+</div></section>
+<section class="warm"><div class="wrap smal">
+<p>Ik werk met maximaal zes vaste klanten tegelijk, zodat ik echt tijd voor u heb. Is mijn agenda vol, dan hoort u eerlijk wanneer ik weer ruimte heb.</p>
 </div></section>''')
 
+# ---------- Vragenlijst ----------
 page('kennismaking.html','Gratis kennismaking aanvragen','Beantwoord een paar korte vragen voor een gratis kennismaking met Rustig geregeld.','''
-<section><div class="wrap smal">
+<section class="kop"><div class="wrap smal">
 <h1>Gratis kennismaking aanvragen</h1>
 <p class="groot-tekst">Beantwoord een paar korte vragen. Zo weet ik wat er speelt en of ik de juiste hulp voor u ben.</p>
 <p class="klein">Vul geen burgerservicenummer, wachtwoorden, rekeningnummers of medische gegevens in. Weet u een antwoord niet? Sla de vraag dan gerust over.</p>
@@ -369,71 +409,92 @@ document.getElementById('kopieer').addEventListener('click',function(){var t=doc
 })();
 </script>''')
 
-open(OUT+'stijl.css','w').write('''/* Rustig geregeld, nieuwe opzet: groot, rustig, hoog contrast. Geen externe fonts. */
-:root{--ink:#16232b;--muted:#3f4f5a;--bg:#fdfcf9;--band:#eef3ef;--accent:#1f5c43;--accent-d:#17442f;--line:#c9d4cd;--warm:#fbefd9}
+
+open(OUT + 'stijl.css', 'w').write('''/* Rustig geregeld: lichtblauw, warm en rustig. Grote letter, hoog contrast, geen externe fonts. */
+:root{--ink:#17293a;--muted:#40566a;--bg:#f6fafd;--blauw:#e3f1fa;--blauw-m:#9cc4df;--accent:#1d4e79;--accent-d:#163c5e;--line:#c5d9e8;--warm:#fff3dc;--warm-d:#f0b95a;--groen:#2f7d57}
 *{box-sizing:border-box}
-html{font-size:125%}html.groot{font-size:150%}
+html{font-size:125%;scroll-behavior:smooth}html.groot{font-size:150%}
 body{margin:0;overflow-wrap:break-word;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-.wrap{max-width:58rem;margin:0 auto;padding:0 1.25rem}.smal>*{max-width:40rem}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}.smal>*{max-width:42rem}.smal-tekst{max-width:42rem}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:9}
-a{color:var(--accent-d);text-underline-offset:.15em}
-a:focus-visible,button:focus-visible{outline:4px solid #c77d1e;outline-offset:3px}
-.top{background:#fff;border-bottom:2px solid var(--line)}
-.top-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.9rem;padding-bottom:.5rem}
-.logo{font-weight:700;font-size:1.25rem;text-decoration:none;color:var(--accent-d)}.logo span{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
-.groter{font:inherit;font-size:.8rem;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:.4rem;padding:.45rem .8rem;cursor:pointer;min-height:44px}
-.menu{display:flex;flex-wrap:wrap;gap:.25rem .4rem;padding-bottom:.6rem}
-.menu a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.85rem;padding:.55rem .7rem;border-radius:.4rem;min-height:44px;display:inline-flex;align-items:center}
-.menu a:hover{background:var(--band)}.menu a[aria-current]{background:var(--accent);color:#fff}
-section{padding:2.75rem 0}.band{background:var(--band)}
-.hero{padding:3.25rem 0 2.5rem}
-h1{font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.2;margin:0 0 1rem}
-h2{font-size:1.4rem;line-height:1.25;margin:2rem 0 .8rem}section h2:first-child,.wrap>h2:first-child{margin-top:0}
-h3{font-size:1.05rem;margin:0 0 .3rem}
-p{margin:0 0 1rem}
+a{color:var(--accent);text-underline-offset:.18em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid var(--warm-d);outline-offset:3px}
+.top{background:#fff;box-shadow:0 2px 10px rgba(29,78,121,.08);position:relative;z-index:2}
+.top-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.9rem;padding-bottom:.4rem}
+.logo{font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--accent)}.logo span{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
+.groter{font:inherit;font-size:.8rem;background:#fff;color:var(--accent);border:2px solid var(--accent);border-radius:2rem;padding:.4rem 1rem;cursor:pointer;min-height:44px}
+.menu{display:flex;flex-wrap:wrap;gap:.25rem .4rem;padding-bottom:.7rem}
+.menu a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.85rem;padding:.5rem .9rem;border-radius:2rem;min-height:44px;display:inline-flex;align-items:center}
+.menu a:hover{background:var(--blauw)}.menu a[aria-current]{background:var(--accent);color:#fff}
+section{padding:3.25rem 0;position:relative}
+.wit{background:#fff}.blauw{background:var(--blauw)}.warm{background:var(--warm)}
+.kop{background:linear-gradient(180deg,var(--blauw),var(--bg));padding:3rem 0 2.5rem}
+.hero{background:linear-gradient(160deg,var(--blauw) 0%,#f3f9fd 60%,var(--warm) 130%);padding:3rem 0}
+.hero-in{display:grid;grid-template-columns:1.15fr 1fr;gap:2rem;align-items:center}
+.tekening{width:100%;height:auto;max-width:26rem;justify-self:center}
+.golf{position:absolute;top:-1px;left:0;width:100%;height:2.2rem;color:#fff;transform:rotate(180deg)}
+.blauw .golf+.wrap{padding-top:1.5rem}
+.label{display:inline-block;background:#fff;color:var(--accent);font-weight:700;font-size:.8rem;border-radius:2rem;padding:.3rem .9rem;margin:0 0 1rem;box-shadow:0 1px 4px rgba(29,78,121,.12)}
+h1{font-size:clamp(1.8rem,4.6vw,2.5rem);line-height:1.15;margin:0 0 1rem;color:var(--accent-d);letter-spacing:-.01em}
+h2{font-size:1.5rem;line-height:1.25;margin:0 0 .9rem;color:var(--accent-d)}
+h3{font-size:1.08rem;margin:0 0 .35rem;color:var(--accent-d)}
+p{margin:0 0 1rem}.midden{text-align:center}h2.midden{margin-bottom:1.6rem}
 .groot-tekst{font-size:1.15rem}.klein{font-size:.85rem;color:var(--muted)}
-.knop{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:.95rem 1.5rem;border-radius:.5rem;font-size:1.05rem}
-.knop:hover{background:var(--accent-d)}
-.link{font-weight:700}
-.keuze{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}.keuze.twee{grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
-.tegel{display:block;background:#fff;border:2px solid var(--accent);border-radius:.6rem;padding:1.2rem 1.3rem;text-decoration:none;color:var(--ink)}
-.tegel strong{display:block;font-size:1.1rem;color:var(--accent-d);text-decoration:underline;text-underline-offset:.15em;margin-bottom:.3rem}
-.tegel:hover{background:var(--warm)}
-.lijst,.vink,.kruis{padding-left:0;list-style:none;margin:0 0 1rem}
-.lijst li,.vink li,.kruis li{position:relative;padding-left:2rem;margin:.6rem 0}
-.lijst li::before{content:"";position:absolute;left:.45rem;top:.7em;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
-.vink li::before{content:"✓";position:absolute;left:.2rem;color:var(--accent);font-weight:700}
-.kruis li::before{content:"✕";position:absolute;left:.2rem;color:#8f3220;font-weight:700}
-.stappen{padding-left:0;list-style:none;counter-reset:s;margin:0 0 1rem}
-.stappen li{counter-increment:s;position:relative;padding-left:3.2rem;margin:1rem 0;min-height:2.4rem}
-.stappen li::before{content:counter(s);position:absolute;left:0;top:0;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center}
-.blokken{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
-.blokken>div{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem}.blokken p{margin:0}
-.prijzen{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
-.prijs{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:1.3rem}.prijs.uit{border:3px solid var(--accent)}
-.prijs h2{font-size:1.15rem;margin:0 0 .2rem}.prijs p:last-child{margin:0}
-.bedrag{font-size:1.8rem;font-weight:700;margin:0 0 .5rem}.bedrag span{font-size:.85rem;font-weight:400;color:var(--muted)}
-.tarief{margin:0 0 1rem}.tarief>div{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;border-bottom:1px solid var(--line);padding:.7rem 0}
+.knop{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:.95rem 1.7rem;border-radius:2.5rem;font-size:1.05rem;box-shadow:0 4px 12px rgba(29,78,121,.25);transition:transform .15s,background .15s}
+.knop:hover{background:var(--accent-d);transform:translateY(-2px)}
+button.knop{border:0;cursor:pointer;font-family:inherit}
+.knop.licht{background:#fff;color:var(--accent);border:2px solid var(--accent);box-shadow:none}
+.link{font-weight:700}.groot-link{font-size:1.3rem;font-weight:700}
+.icoon{width:3.2rem;height:3.2rem;display:block;margin:0 0 .7rem}
+.kaart{background:#fff;border-radius:1.1rem;padding:1.4rem;box-shadow:0 3px 14px rgba(29,78,121,.09)}
+.kaart p:last-child{margin-bottom:0}
+.wit .kaart{background:var(--bg);box-shadow:none;border:1px solid var(--line)}
+.kaart.zacht{background:var(--warm);border:0;box-shadow:none}.kaart.wit-kaart{background:#fff}
+.keuze{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem}.keuze.twee{grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.tegel{display:block;background:var(--bg);border:2px solid var(--blauw-m);border-radius:1.1rem;padding:1.4rem;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
+.tegel strong{display:block;font-size:1.12rem;color:var(--accent);text-decoration:underline;text-underline-offset:.18em;margin-bottom:.3rem}
+.tegel:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 20px rgba(29,78,121,.14)}
+.vier{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.2rem;margin-bottom:1.6rem}
+.blokken{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.2rem}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}.duo>*{min-width:0}
+.drie{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem}.drie h2{font-size:1.2rem}
+.stappen{padding-left:0;list-style:none;counter-reset:s;margin:0 0 1.6rem}
+.stappen.rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:1.4rem}
+.stappen li{counter-increment:s;position:relative;padding-top:3.4rem}
+.stappen li::before{content:counter(s);position:absolute;left:0;top:0;width:2.7rem;height:2.7rem;border-radius:50%;background:var(--warm-d);color:var(--accent-d);font-weight:800;font-size:1.2rem;display:grid;place-items:center}
+.stappen p{margin:0}
+blockquote{margin:0;background:#fff;border-radius:1.1rem;padding:1.6rem 1.7rem;font-size:1.1rem;font-style:italic;box-shadow:0 3px 14px rgba(29,78,121,.09);border-left:.5rem solid var(--warm-d)}
+cite{display:block;margin-top:.7rem;font-size:.85rem;font-style:normal;color:var(--muted)}
+.tip{background:var(--blauw);border-radius:.9rem;padding:.9rem 1.1rem}
+.prijzen{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem;align-items:stretch}
+.prijs{background:var(--bg);border:1px solid var(--line);border-radius:1.1rem;padding:1.5rem;position:relative}
+.prijs.uit{background:var(--blauw);border:3px solid var(--accent)}
+.strik{position:absolute;top:-.9rem;right:1rem;background:var(--warm-d);color:var(--accent-d);font-weight:700;font-size:.8rem;border-radius:2rem;padding:.2rem .8rem;margin:0}
+.prijs h2{font-size:1.2rem;margin:0 0 .2rem}.prijs p:last-child{margin:0}
+.bedrag{font-size:2rem;font-weight:800;margin:0 0 .5rem;color:var(--accent-d)}.bedrag span{font-size:.85rem;font-weight:400;color:var(--muted)}
+.tarief{margin:0 0 1rem}.tarief>div{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;border-bottom:1px solid var(--blauw-m);padding:.7rem 0}
 .tarief dt{font-weight:600}.tarief dt span{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}.tarief dd{margin:0;font-weight:700;white-space:nowrap}
-.over>*{min-width:0}.over{display:grid;grid-template-columns:minmax(12rem,16rem) 1fr;gap:2rem;align-items:start}
-.foto{aspect-ratio:4/5;background:var(--band);border:2px dashed var(--line);border-radius:.6rem;display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center;padding:1rem}
-.cta{background:var(--warm);text-align:left}
-footer{padding:2rem 0;border-top:2px solid var(--line);font-size:.8rem;color:var(--muted)}
-@media (max-width:640px){.over{grid-template-columns:1fr}.foto{max-width:14rem}.tarief>div{flex-direction:column;gap:.1rem}section{padding:2.25rem 0}}
+.over{display:grid;grid-template-columns:minmax(12rem,17rem) 1fr;gap:2.5rem;align-items:center}.over>*{min-width:0}
+.foto{aspect-ratio:1/1;background:#fff;border:3px dashed var(--blauw-m);border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center;padding:1rem}
+img.foto{border:.4rem solid #fff;padding:0;object-fit:cover;width:100%;box-shadow:0 6px 20px rgba(29,78,121,.18)}
+.cta{background:var(--accent);color:#fff}.cta h2{color:#fff}.cta p{margin:0}
+.cta-in{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;align-items:center;justify-content:space-between}.cta-in>div{max-width:34rem}.cta-in>div p{opacity:.95}
+.cta .knop{background:var(--warm-d);color:var(--accent-d);box-shadow:none}.cta .knop:hover{background:#ffd27a}
+footer{padding:2rem 0;font-size:.8rem;color:var(--muted);background:#fff}
 /* losse pagina's (checklist, brieven, kalender, voorwaarden, privacy) */
-.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:.8rem 1.3rem;border-radius:.5rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:.8rem 1.4rem;border-radius:2.5rem}
 .lead{font-size:1.15rem}.note{font-size:.85rem;color:var(--muted)}.eyebrow{font-size:.8rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
-main>section>.wrap>p,main>section>.wrap>ul,main>section>.wrap>ol,main>section>.wrap>h1,main>section>.wrap>h2{max-width:44rem}
+main>section:only-child>.wrap>p,main>section:only-child>.wrap>ul,main>section:only-child>.wrap>ol,main>section:only-child>.wrap>h1,main>section:only-child>.wrap>h2{max-width:44rem}
+main>section:only-child h2{margin-top:2rem}
 .tw{overflow-x:auto}
-@media (max-width:640px){.tw table{font-size:.8rem}.tw th,.tw td{padding:.35rem!important}.tw .b{width:2.4rem!important}}
-@media print{.top,.cta,.groter{display:none}}
-.formulier fieldset{border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.2rem;margin:0 0 1.2rem;background:#fff}
-.formulier legend{font-weight:700;padding:0 .4rem}
+.formulier fieldset{border:1px solid var(--line);border-radius:1.1rem;padding:1.1rem 1.3rem;margin:0 0 1.3rem;background:#fff}
+.formulier legend{font-weight:700;padding:0 .5rem;color:var(--accent-d)}
 .formulier label{display:flex;gap:.7rem;align-items:flex-start;padding:.45rem 0;cursor:pointer}
 .formulier label.los{display:block;font-weight:600;margin:0 0 1rem}
 .formulier fieldset label.los{margin:.6rem 0 0}
 .formulier input[type=radio],.formulier input[type=checkbox]{width:1.4rem;height:1.4rem;flex:none;margin:.15rem 0 0;accent-color:var(--accent)}
-.formulier input[type=text],.formulier input[type=tel],.formulier select,textarea{display:block;width:100%;font:inherit;padding:.6rem .7rem;border:2px solid var(--muted);border-radius:.4rem;background:#fff;color:var(--ink);margin-top:.3rem}
-button.knop{border:0;cursor:pointer;font-family:inherit}
-.knop.licht{background:#fff;color:var(--accent-d);border:2px solid var(--accent)}
+.formulier input[type=text],.formulier input[type=tel],.formulier select,textarea{display:block;width:100%;font:inherit;padding:.6rem .8rem;border:2px solid var(--blauw-m);border-radius:.7rem;background:#fff;color:var(--ink);margin-top:.3rem}
+@media (max-width:760px){.hero-in,.duo,.over{grid-template-columns:1fr}.tekening{max-width:17rem}.foto{max-width:13rem}.tarief>div{flex-direction:column;gap:.1rem}section{padding:2.5rem 0}.tw table{font-size:.8rem}.tw th,.tw td{padding:.35rem!important}.tw .b{width:2.4rem!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.knop,.tegel{transition:none}}
+@media print{.top,.cta,.groter,.golf{display:none}}
 ''')
