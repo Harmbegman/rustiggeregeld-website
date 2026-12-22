@@ -29,7 +29,7 @@ def page(fn,title,desc,body):
 </main>
 <footer>
   <div class="wrap">
-    <p><strong>Rustig geregeld</strong> is een dienst van Harmzorg · Harm Begeman · Melis Stokestraat 20, 3702 BM Zeist · KvK 93595050</p>
+    <p><strong>Rustig geregeld</strong> is een dienst van Harmzorg · Harm Begeman · Melis Stokestraat 20, 3702 BM Zeist · KvK 93595050 · Btw-id NL005033805B66</p>
     <p><a href="mailto:info@rustiggeregeld.nl">info@rustiggeregeld.nl</a> · <a href="voorwaarden.html">Algemene voorwaarden</a> · <a href="privacy.html">Privacyverklaring</a></p>
   </div>
 </footer>
