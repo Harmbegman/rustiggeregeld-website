@@ -10,7 +10,7 @@ TAFEL = '''<svg class="tekening" viewBox="0 0 520 400" role="img" aria-label="Te
 <ellipse cx="260" cy="205" rx="250" ry="190" fill="#d9ecf8"/>
 <rect x="330" y="40" width="130" height="150" rx="10" fill="#fff" stroke="#9cc4df" stroke-width="5"/>
 <line x1="395" y1="40" x2="395" y2="190" stroke="#9cc4df" stroke-width="5"/><line x1="330" y1="115" x2="460" y2="115" stroke="#9cc4df" stroke-width="5"/>
-<circle cx="428" cy="78" r="17" fill="#ffd27a"/>
+<circle cx="428" cy="78" r="17" fill="#bcdcf0"/>
 <path d="M92 150c0-34 14-60 34-60s34 26 34 60z" fill="#7fb98f"/><path d="M126 96v54" stroke="#4f8f63" stroke-width="4"/>
 <path d="M100 150h52l-7 44h-38z" fill="#e58f5a"/>
 <rect x="40" y="250" width="440" height="26" rx="13" fill="#c9966b"/>
@@ -19,10 +19,52 @@ TAFEL = '''<svg class="tekening" viewBox="0 0 520 400" role="img" aria-label="Te
 <line x1="212" y1="198" x2="306" y2="198" stroke="#9cc4df" stroke-width="5" stroke-linecap="round"/><line x1="209" y1="214" x2="309" y2="214" stroke="#9cc4df" stroke-width="5" stroke-linecap="round"/><line x1="206" y1="230" x2="280" y2="230" stroke="#9cc4df" stroke-width="5" stroke-linecap="round"/>
 <circle cx="322" cy="187" r="13" fill="#3f9d6b"/><path d="M315 187l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="62" y="216" width="84" height="34" rx="5" fill="#fff" stroke="#9cc4df" stroke-width="4"/><path d="M64 219l40 19 40-19" stroke="#9cc4df" stroke-width="4" fill="none"/>
-<rect x="74" y="202" width="84" height="14" rx="4" fill="#ffe3b0"/>
+<rect x="74" y="202" width="84" height="14" rx="4" fill="#bcdcf0"/>
 <path d="M372 212h44v24a14 14 0 0 1-14 14h-16a14 14 0 0 1-14-14z" fill="#fff" stroke="#1d4e79" stroke-width="4"/><path d="M416 220h8a9 9 0 0 1 0 18h-8" fill="none" stroke="#1d4e79" stroke-width="4"/>
 <path d="M386 200c-5-7 5-9 0-16M402 200c-5-7 5-9 0-16" stroke="#9cc4df" stroke-width="4" fill="none" stroke-linecap="round"/>
-<path d="M440 222h34v18a10 10 0 0 1-10 10h-14a10 10 0 0 1-10-10z" fill="#ffe3b0" stroke="#1d4e79" stroke-width="4"/>
+<path d="M440 222h34v18a10 10 0 0 1-10 10h-14a10 10 0 0 1-10-10z" fill="#bcdcf0" stroke="#1d4e79" stroke-width="4"/>
+</svg>'''
+
+CHECK = '''<svg class="tekening klein-t" viewBox="0 0 360 300" role="img" aria-label="Tekening van een klembord met afgevinkte punten en een potlood">
+<ellipse cx="180" cy="155" rx="170" ry="135" fill="#d9ecf8"/>
+<rect x="95" y="45" width="150" height="210" rx="14" fill="#2f6f9f"/><rect x="109" y="62" width="122" height="180" rx="8" fill="#fff"/>
+<rect x="140" y="34" width="60" height="26" rx="9" fill="#1d4e79"/>
+<circle cx="132" cy="100" r="11" fill="#3f9d6b"/><path d="M126 100l4 5 8-9" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="154" y1="100" x2="214" y2="100" stroke="#9cc4df" stroke-width="6" stroke-linecap="round"/>
+<circle cx="132" cy="140" r="11" fill="#3f9d6b"/><path d="M126 140l4 5 8-9" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="154" y1="140" x2="206" y2="140" stroke="#9cc4df" stroke-width="6" stroke-linecap="round"/>
+<circle cx="132" cy="180" r="11" fill="#3f9d6b"/><path d="M126 180l4 5 8-9" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="154" y1="180" x2="214" y2="180" stroke="#9cc4df" stroke-width="6" stroke-linecap="round"/>
+<circle cx="132" cy="218" r="11" fill="#fff" stroke="#9cc4df" stroke-width="3.5"/><line x1="154" y1="218" x2="196" y2="218" stroke="#9cc4df" stroke-width="6" stroke-linecap="round"/>
+<g transform="rotate(35 290 170)"><rect x="282" y="95" width="16" height="120" rx="3" fill="#e58f5a"/><path d="M282 215h16l-8 20z" fill="#c9966b"/><rect x="282" y="95" width="16" height="16" rx="3" fill="#1d4e79"/></g>
+<path d="M36 212c0-26 10-46 26-46s26 20 26 46z" fill="#7fb98f"/><path d="M40 212h44l-6 38H46z" fill="#e58f5a"/>
+</svg>'''
+
+BRIEF = '''<svg class="tekening klein-t" viewBox="0 0 360 300" role="img" aria-label="Tekening van een open envelop met een brief en een telefoon">
+<ellipse cx="180" cy="155" rx="170" ry="135" fill="#d9ecf8"/>
+<rect x="110" y="60" width="140" height="130" rx="8" fill="#fff" stroke="#9cc4df" stroke-width="4"/>
+<line x1="132" y1="92" x2="228" y2="92" stroke="#9cc4df" stroke-width="6" stroke-linecap="round"/><line x1="132" y1="116" x2="228" y2="116" stroke="#9cc4df" stroke-width="6" stroke-linecap="round"/><line x1="132" y1="140" x2="196" y2="140" stroke="#9cc4df" stroke-width="6" stroke-linecap="round"/>
+<path d="M70 150l110 70 110-70v100a10 10 0 0 1-10 10H80a10 10 0 0 1-10-10z" fill="#2f6f9f"/>
+<path d="M70 250l80-60M290 250l-80-60" stroke="#1d4e79" stroke-width="4"/>
+<circle cx="268" cy="78" r="30" fill="#fff" stroke="#1d4e79" stroke-width="4"/><path d="M268 96s-17-10-17-22a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 12-17 22-17 22z" fill="#3f9d6b"/>
+</svg>'''
+
+HUIS = '''<svg class="tekening klein-t" viewBox="0 0 360 300" role="img" aria-label="Tekening van een huis met een slotje">
+<ellipse cx="180" cy="160" rx="170" ry="130" fill="#d9ecf8"/>
+<path d="M70 150l110-90 110 90z" fill="#2f6f9f"/><rect x="95" y="150" width="170" height="110" fill="#fff" stroke="#9cc4df" stroke-width="4"/>
+<rect x="160" y="190" width="42" height="70" rx="4" fill="#c9966b"/><circle cx="193" cy="226" r="4" fill="#1d4e79"/>
+<rect x="112" y="172" width="34" height="34" rx="4" fill="#bcdcf0" stroke="#9cc4df" stroke-width="4"/><rect x="216" y="172" width="34" height="34" rx="4" fill="#bcdcf0" stroke="#9cc4df" stroke-width="4"/>
+<circle cx="280" cy="92" r="34" fill="#fff" stroke="#1d4e79" stroke-width="4"/><rect x="265" y="90" width="30" height="22" rx="4" fill="#3f9d6b"/><path d="M271 90v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#3f9d6b" stroke-width="4"/>
+<path d="M30 232c0-22 9-38 22-38s22 16 22 38z" fill="#7fb98f"/><rect x="48" y="232" width="8" height="28" fill="#b07f55"/>
+<path d="M20 260h320" stroke="#9cc4df" stroke-width="4" stroke-linecap="round"/>
+</svg>'''
+
+REKEN = '''<svg class="tekening klein-t" viewBox="0 0 360 300" role="img" aria-label="Tekening van een overzichtelijke prijslijst met een rekenmachine">
+<ellipse cx="180" cy="155" rx="170" ry="135" fill="#d9ecf8"/>
+<rect x="70" y="50" width="150" height="200" rx="10" fill="#fff" stroke="#9cc4df" stroke-width="4"/>
+<circle cx="145" cy="92" r="22" fill="#2f6f9f"/><path d="M152 84a10 10 0 1 0 0 16M134 89h13M134 95h13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<line x1="92" y1="140" x2="160" y2="140" stroke="#9cc4df" stroke-width="6" stroke-linecap="round"/><line x1="178" y1="140" x2="198" y2="140" stroke="#1d4e79" stroke-width="6" stroke-linecap="round"/>
+<line x1="92" y1="170" x2="150" y2="170" stroke="#9cc4df" stroke-width="6" stroke-linecap="round"/><line x1="178" y1="170" x2="198" y2="170" stroke="#1d4e79" stroke-width="6" stroke-linecap="round"/>
+<line x1="92" y1="200" x2="164" y2="200" stroke="#9cc4df" stroke-width="6" stroke-linecap="round"/><line x1="178" y1="200" x2="198" y2="200" stroke="#1d4e79" stroke-width="6" stroke-linecap="round"/>
+<rect x="212" y="120" width="90" height="130" rx="10" fill="#2f6f9f"/><rect x="224" y="132" width="66" height="26" rx="4" fill="#fff"/>
+<g fill="#bcdcf0"><rect x="224" y="170" width="18" height="16" rx="3"/><rect x="248" y="170" width="18" height="16" rx="3"/><rect x="272" y="170" width="18" height="16" rx="3"/><rect x="224" y="194" width="18" height="16" rx="3"/><rect x="248" y="194" width="18" height="16" rx="3"/><rect x="272" y="194" width="18" height="16" rx="3"/><rect x="224" y="218" width="18" height="16" rx="3"/><rect x="248" y="218" width="18" height="16" rx="3"/></g><rect x="272" y="218" width="18" height="16" rx="3" fill="#3f9d6b"/>
 </svg>'''
 
 def icoon(pad):
@@ -132,22 +174,27 @@ page('index.html', 'Hulp bij post, administratie en geldzaken, bij u thuis', 'Ru
 <p class="midden">De meeste mensen beginnen met een bezoek van 2 uur voor € 150. <a class="link" href="prijzen.html">Bekijk de prijzen</a></p>
 </div></section>
 
-<section class="warm"><div class="wrap duo">
+<section class="blauw">{GOLF}<div class="wrap duo midden-v">
+{HUIS}
 <div>
 <h2>Veilig en vertrouwd</h2>
 <p>U laat iemand binnen bij uw post en uw geldzaken. Dan wilt u zeker weten dat het goed zit. Daarom raak ik uw geld, bankpas en wachtwoorden nooit aan, en is een familielid altijd welkom bij het eerste bezoek.</p>
 <p>U weet vooraf wat het kost. Ik heb een Verklaring Omtrent het Gedrag en ben aangesloten bij een onafhankelijke klachtenregeling.</p>
 <p><a class="link" href="over.html">Maak kennis met Harm</a></p>
 </div>
-<blockquote>“Als er maandag geen antwoord is, bel ik zelf de verhuurder. De brief zit voorin de blauwe map en de afspraak staat in mijn agenda.”<cite>Zo kan het er na een bezoek uitzien</cite></blockquote>
-</div></section>
+</div>
+<div class="wrap"><blockquote>“Als er maandag geen antwoord is, bel ik zelf de verhuurder. De brief zit voorin de blauwe map en de afspraak staat in mijn agenda.”<cite>Zo kan het er na een bezoek uitzien</cite></blockquote></div>
+</section>
 {CTA}''')
 
 # ---------- Waarmee ik help ----------
 page('hulp.html', 'Waarmee ik help', 'Hulp bij post, administratie, budgetteren, toeslagen, digitale zaken, pgb en regelwerk voor mantelzorgers.', f'''
-<section class="kop"><div class="wrap smal">
+<section class="kop"><div class="wrap kop-in">
+<div>
 <h1>Waarmee ik help</h1>
 <p class="groot-tekst">Alles wat met papieren, geld en instanties te maken heeft. Klein of groot, één keer of vaker. We doen het samen, zodat u het daarna zelf weer kunt.</p>
+</div>
+{CHECK}
 </div></section>
 
 <section class="wit" id="uzelf"><div class="wrap">
@@ -186,7 +233,7 @@ page('hulp.html', 'Waarmee ik help', 'Hulp bij post, administratie, budgetteren,
 </div>
 </div></section>
 
-<section class="warm"><div class="wrap smal">
+<section class="blauw">{GOLF}<div class="wrap smal">
 <h2>Wat ik niet doe</h2>
 <p>Ik beheer geen geld en regel geen schulden met schuldeisers. Dat doen een bewindvoerder en de gemeente, en ik help u graag de weg daarheen te vinden. Ik log nooit in met uw DigiD, pincode of wachtwoord, en ik geef geen advies over leningen, verzekeringen of beleggingen.</p>
 </div></section>
@@ -194,9 +241,12 @@ page('hulp.html', 'Waarmee ik help', 'Hulp bij post, administratie, budgetteren,
 
 # ---------- Prijzen ----------
 page('prijzen.html', 'Prijzen', 'Vaste prijzen voor hulp aan huis: basisbezoek € 150, startbezoek € 225. Vooraf duidelijk wat u krijgt.', f'''
-<section class="kop"><div class="wrap smal">
+<section class="kop"><div class="wrap kop-in">
+<div>
 <h1>Prijzen</h1>
 <p class="groot-tekst">Vaste prijzen, vooraf op papier. U zit nergens aan vast: u bepaalt zelf of er een vervolg komt.</p>
+</div>
+{REKEN}
 </div></section>
 
 <section class="wit"><div class="wrap">
@@ -223,7 +273,7 @@ page('prijzen.html', 'Prijzen', 'Vaste prijzen voor hulp aan huis: basisbezoek �
 <div class="kaart wit-kaart">
 <h2>Goed om te weten</h2>
 <p><strong>Wat zit erin.</strong> De afgesproken tijd bij u thuis, een kwartier voorbereiding, het afsprakenblad en één keer nabellen. Reizen in Zeist en tot ongeveer 5 kilometer daarbuiten is inbegrepen.</p>
-<p><strong>Verder weg.</strong> Woont u 5 tot 15 kilometer van Zeist, dan betaalt u € 15 reiskosten per bezoek. Bij een grotere afstand spreken we vooraf een bedrag af.</p>
+<p><strong>Verder weg.</strong> Woont u 5 tot 15 kilometer van Zeist, dan betaalt u € 15 reiskosten per bezoek. Tussen 15 en 25 kilometer is dat € 30. Verder weg kom ik alleen in overleg.</p>
 <p><strong>Meer tijd nodig.</strong> Dan overleggen we eerst. Extra tijd, of werk dat ik op uw verzoek tussen de bezoeken door doe, kost € 37,50 per half uur.</p>
 <p><strong>Betalen.</strong> Bij uw eerste afspraak vraag ik een aanbetaling van € 50, die van de factuur afgaat. De rest betaalt u binnen 14 dagen na het bezoek.</p>
 <p><strong>Afzeggen.</strong> Dat kan kosteloos tot 24 uur vooraf. Daarna betaalt u het afgesproken bezoek, behalve bij een ziekenhuisopname of overlijden in uw naaste omgeving.</p>
@@ -281,9 +331,12 @@ page('over.html', 'Over mij', 'Harm Begeman uit Zeist: ambulant begeleider en bu
 
 # ---------- Gratis hulpmiddelen ----------
 page('hulpmiddelen.html', 'Gratis hulpmiddelen', 'Gratis checklist, uitleg bij lastige brieven, een begroting en een jaarkalender. Plus gratis hulp in Zeist.', f'''
-<section class="kop"><div class="wrap smal">
+<section class="kop"><div class="wrap kop-in">
+<div>
 <h1>Gratis hulpmiddelen</h1>
 <p class="groot-tekst">Hiermee kunt u vandaag al zelf aan de slag. Printen mag, doorgeven ook.</p>
+</div>
+{CHECK}
 </div></section>
 <section class="wit"><div class="wrap">
 <div class="keuze twee">
@@ -307,9 +360,12 @@ page('hulpmiddelen.html', 'Gratis hulpmiddelen', 'Gratis checklist, uitleg bij l
 
 # ---------- Contact ----------
 page('contact.html', 'Contact', 'Vraag een gratis kennismaking aan bij Rustig geregeld. Antwoord binnen twee werkdagen.', f'''
-<section class="kop"><div class="wrap smal">
+<section class="kop"><div class="wrap kop-in">
+<div>
 <h1>Kennismaken</h1>
 <p class="groot-tekst">Het eerste gesprek is gratis en verplicht u tot niets. Ik hoor graag wat er speelt.</p>
+</div>
+{BRIEF}
 </div></section>
 <section class="wit"><div class="wrap duo">
 <div class="kaart zacht">
@@ -324,7 +380,7 @@ page('contact.html', 'Contact', 'Vraag een gratis kennismaking aan bij Rustig ge
 <p class="klein">Stuur bij het eerste contact geen brieven, foto's van documenten, wachtwoorden of medische gegevens mee.</p>
 </div>
 </div></section>
-<section class="warm"><div class="wrap smal">
+<section class="blauw">{GOLF}<div class="wrap smal">
 <p>Ik werk met maximaal zes vaste klanten tegelijk, zodat ik echt tijd voor u heb. Is mijn agenda vol, dan hoort u eerlijk wanneer ik weer ruimte heb.</p>
 </div></section>''')
 
@@ -410,15 +466,15 @@ document.getElementById('kopieer').addEventListener('click',function(){var t=doc
 </script>''')
 
 
-open(OUT + 'stijl.css', 'w').write('''/* Rustig geregeld: lichtblauw, warm en rustig. Grote letter, hoog contrast, geen externe fonts. */
-:root{--ink:#17293a;--muted:#40566a;--bg:#f6fafd;--blauw:#e3f1fa;--blauw-m:#9cc4df;--accent:#1d4e79;--accent-d:#163c5e;--line:#c5d9e8;--warm:#fff3dc;--warm-d:#f0b95a;--groen:#2f7d57}
+open(OUT + 'stijl.css', 'w').write('''/* Rustig geregeld: lichtblauw en rustig. Grote letter, hoog contrast, geen externe fonts. */
+:root{--ink:#17293a;--muted:#40566a;--bg:#f6fafd;--blauw:#e3f1fa;--blauw-m:#9cc4df;--accent:#1d4e79;--accent-d:#163c5e;--line:#c5d9e8;--zacht:#eef6fc;--groen:#2f7d57}
 *{box-sizing:border-box}
 html{font-size:125%;scroll-behavior:smooth}html.groot{font-size:150%}
 body{margin:0;overflow-wrap:break-word;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
 .wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}.smal>*{max-width:42rem}.smal-tekst{max-width:42rem}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:9}
 a{color:var(--accent);text-underline-offset:.18em}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid var(--warm-d);outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid #0b6fb8;outline-offset:3px}
 .top{background:#fff;box-shadow:0 2px 10px rgba(29,78,121,.08);position:relative;z-index:2}
 .top-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.9rem;padding-bottom:.4rem}
 .logo{font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--accent)}.logo span{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
@@ -427,9 +483,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .menu a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.85rem;padding:.5rem .9rem;border-radius:2rem;min-height:44px;display:inline-flex;align-items:center}
 .menu a:hover{background:var(--blauw)}.menu a[aria-current]{background:var(--accent);color:#fff}
 section{padding:3.25rem 0;position:relative}
-.wit{background:#fff}.blauw{background:var(--blauw)}.warm{background:var(--warm)}
+.wit{background:#fff}.blauw{background:var(--blauw)}
 .kop{background:linear-gradient(180deg,var(--blauw),var(--bg));padding:3rem 0 2.5rem}
-.hero{background:linear-gradient(160deg,var(--blauw) 0%,#f3f9fd 60%,var(--warm) 130%);padding:3rem 0}
+.hero{background:linear-gradient(160deg,var(--blauw) 0%,#f3f9fd 70%,#fff 120%);padding:3rem 0}
 .hero-in{display:grid;grid-template-columns:1.15fr 1fr;gap:2rem;align-items:center}
 .tekening{width:100%;height:auto;max-width:26rem;justify-self:center}
 .golf{position:absolute;top:-1px;left:0;width:100%;height:2.2rem;color:#fff;transform:rotate(180deg)}
@@ -449,27 +505,29 @@ button.knop{border:0;cursor:pointer;font-family:inherit}
 .kaart{background:#fff;border-radius:1.1rem;padding:1.4rem;box-shadow:0 3px 14px rgba(29,78,121,.09)}
 .kaart p:last-child{margin-bottom:0}
 .wit .kaart{background:var(--bg);box-shadow:none;border:1px solid var(--line)}
-.kaart.zacht{background:var(--warm);border:0;box-shadow:none}.kaart.wit-kaart{background:#fff}
-.keuze{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem}.keuze.twee{grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.kaart.zacht{background:var(--blauw);border:0;box-shadow:none}.blauw .kaart.zacht{background:#fff}.kaart.wit-kaart{background:#fff}
+.keuze{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}.keuze.twee{grid-template-columns:repeat(4,1fr)}
 .tegel{display:block;background:var(--bg);border:2px solid var(--blauw-m);border-radius:1.1rem;padding:1.4rem;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
 .tegel strong{display:block;font-size:1.12rem;color:var(--accent);text-decoration:underline;text-underline-offset:.18em;margin-bottom:.3rem}
 .tegel:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 20px rgba(29,78,121,.14)}
-.vier{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.2rem;margin-bottom:1.6rem}
-.blokken{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.2rem}
+.vier .kaart,.stappen.rij li,.keuze .tegel{text-align:center}.vier .icoon,.tegel .icoon{margin-left:auto;margin-right:auto}.vier h3{min-height:2.6em;display:flex;align-items:center;justify-content:center}.blokken .kaart{display:flex;flex-direction:column}
+.kop-in{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center}.kop-in>div>*{max-width:42rem}.klein-t{max-width:15rem}.midden-v{align-items:center}
+.vier{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:1.6rem}
+.blokken{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}.duo>*{min-width:0}
 .drie{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem}.drie h2{font-size:1.2rem}
 .stappen{padding-left:0;list-style:none;counter-reset:s;margin:0 0 1.6rem}
-.stappen.rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:1.4rem}
+.stappen.rij{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}.stappen.rij li{background:var(--bg);border:1px solid var(--line);border-radius:1.1rem;padding:4.6rem 1.2rem 1.4rem}.stappen.rij li::before{left:50%;top:1.2rem;transform:translateX(-50%)}.stappen.rij h3{min-height:2.6em;display:flex;align-items:center;justify-content:center}
 .stappen li{counter-increment:s;position:relative;padding-top:3.4rem}
-.stappen li::before{content:counter(s);position:absolute;left:0;top:0;width:2.7rem;height:2.7rem;border-radius:50%;background:var(--warm-d);color:var(--accent-d);font-weight:800;font-size:1.2rem;display:grid;place-items:center}
+.stappen li::before{content:counter(s);position:absolute;left:0;top:0;width:2.7rem;height:2.7rem;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:1.2rem;display:grid;place-items:center}
 .stappen p{margin:0}
-blockquote{margin:0;background:#fff;border-radius:1.1rem;padding:1.6rem 1.7rem;font-size:1.1rem;font-style:italic;box-shadow:0 3px 14px rgba(29,78,121,.09);border-left:.5rem solid var(--warm-d)}
+blockquote{margin:0;background:#fff;border-radius:1.1rem;padding:1.6rem 1.7rem;font-size:1.1rem;font-style:italic;box-shadow:0 3px 14px rgba(29,78,121,.09);border-left:.5rem solid var(--blauw-m);max-width:44rem;margin:2rem auto 0}
 cite{display:block;margin-top:.7rem;font-size:.85rem;font-style:normal;color:var(--muted)}
 .tip{background:var(--blauw);border-radius:.9rem;padding:.9rem 1.1rem}
 .prijzen{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem;align-items:stretch}
 .prijs{background:var(--bg);border:1px solid var(--line);border-radius:1.1rem;padding:1.5rem;position:relative}
 .prijs.uit{background:var(--blauw);border:3px solid var(--accent)}
-.strik{position:absolute;top:-.9rem;right:1rem;background:var(--warm-d);color:var(--accent-d);font-weight:700;font-size:.8rem;border-radius:2rem;padding:.2rem .8rem;margin:0}
+.strik{position:absolute;top:-.9rem;right:1rem;background:var(--accent);color:#fff;font-weight:700;font-size:.8rem;border-radius:2rem;padding:.2rem .8rem;margin:0}
 .prijs h2{font-size:1.2rem;margin:0 0 .2rem}.prijs p:last-child{margin:0}
 .bedrag{font-size:2rem;font-weight:800;margin:0 0 .5rem;color:var(--accent-d)}.bedrag span{font-size:.85rem;font-weight:400;color:var(--muted)}
 .tarief{margin:0 0 1rem}.tarief>div{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;border-bottom:1px solid var(--blauw-m);padding:.7rem 0}
@@ -477,9 +535,9 @@ cite{display:block;margin-top:.7rem;font-size:.85rem;font-style:normal;color:var
 .over{display:grid;grid-template-columns:minmax(12rem,17rem) 1fr;gap:2.5rem;align-items:center}.over>*{min-width:0}
 .foto{aspect-ratio:1/1;background:#fff;border:3px dashed var(--blauw-m);border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center;padding:1rem}
 img.foto{border:.4rem solid #fff;padding:0;object-fit:cover;width:100%;box-shadow:0 6px 20px rgba(29,78,121,.18)}
-.cta{background:var(--accent);color:#fff}.cta h2{color:#fff}.cta p{margin:0}
+.cta{background:#fff;padding-top:1rem}.blauw+.cta{padding-top:3.25rem}.cta p{margin:0}.cta-in{background:var(--blauw);border-radius:1.4rem;padding:2rem 2.2rem!important;max-width:57.5rem}
 .cta-in{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;align-items:center;justify-content:space-between}.cta-in>div{max-width:34rem}.cta-in>div p{opacity:.95}
-.cta .knop{background:var(--warm-d);color:var(--accent-d);box-shadow:none}.cta .knop:hover{background:#ffd27a}
+
 footer{padding:2rem 0;font-size:.8rem;color:var(--muted);background:#fff}
 /* losse pagina's (checklist, brieven, kalender, voorwaarden, privacy) */
 .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:.8rem 1.4rem;border-radius:2.5rem}
@@ -494,7 +552,9 @@ main>section:only-child h2{margin-top:2rem}
 .formulier fieldset label.los{margin:.6rem 0 0}
 .formulier input[type=radio],.formulier input[type=checkbox]{width:1.4rem;height:1.4rem;flex:none;margin:.15rem 0 0;accent-color:var(--accent)}
 .formulier input[type=text],.formulier input[type=tel],.formulier select,textarea{display:block;width:100%;font:inherit;padding:.6rem .8rem;border:2px solid var(--blauw-m);border-radius:.7rem;background:#fff;color:var(--ink);margin-top:.3rem}
-@media (max-width:760px){.hero-in,.duo,.over{grid-template-columns:1fr}.tekening{max-width:17rem}.foto{max-width:13rem}.tarief>div{flex-direction:column;gap:.1rem}section{padding:2.5rem 0}.tw table{font-size:.8rem}.tw th,.tw td{padding:.35rem!important}.tw .b{width:2.4rem!important}}
+@media (max-width:980px){.vier,.stappen.rij,.keuze.twee,.blokken{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.vier,.stappen.rij,.keuze.twee,.blokken{grid-template-columns:1fr}.vier h3,.stappen.rij h3{min-height:0}}
+@media (max-width:760px){.hero-in,.duo,.over,.kop-in,.keuze{grid-template-columns:1fr}.klein-t{max-width:11rem}.cta-in{margin:0 1.25rem}.tekening{max-width:17rem}.foto{max-width:13rem}.tarief>div{flex-direction:column;gap:.1rem}section{padding:2.5rem 0}.tw table{font-size:.8rem}.tw th,.tw td{padding:.35rem!important}.tw .b{width:2.4rem!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.knop,.tegel{transition:none}}
 @media print{.top,.cta,.groter,.golf{display:none}}
 ''')
