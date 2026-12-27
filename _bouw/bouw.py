@@ -180,7 +180,7 @@ page('index.html', 'Hulp bij post, administratie en geldzaken, bij u thuis', 'Ru
 <h2>Veilig en vertrouwd</h2>
 <p>U laat iemand binnen bij uw post en uw geldzaken. Dan wilt u zeker weten dat het goed zit. Daarom raak ik uw geld, bankpas en wachtwoorden nooit aan, en is een familielid altijd welkom bij het eerste bezoek.</p>
 <p>U weet vooraf wat het kost. Ik heb een Verklaring Omtrent het Gedrag en ben aangesloten bij een onafhankelijke klachtenregeling.</p>
-<p><a class="link" href="over.html">Maak kennis met Harm</a></p>
+<p class="met-foto"><img src="harm.jpg" alt="" width="72" height="72"><a class="link" href="over.html">Maak kennis met Harm</a></p>
 </div>
 </div>
 <div class="wrap"><blockquote>“Als er maandag geen antwoord is, bel ik zelf de verhuurder. De brief zit voorin de blauwe map en de afspraak staat in mijn agenda.”<cite>Zo kan het er na een bezoek uitzien</cite></blockquote></div>
@@ -291,7 +291,7 @@ page('prijzen.html', 'Prijzen', 'Vaste prijzen voor hulp aan huis: basisbezoek �
 # ---------- Over mij ----------
 page('over.html', 'Over mij', 'Harm Begeman uit Zeist: ambulant begeleider en budgetcoach. Rustig, hartelijk en zonder oordeel.', f'''
 <section class="kop"><div class="wrap over">
-<div class="foto" role="img" aria-label="Foto van Harm Begeman volgt">Foto van Harm volgt</div>
+<img class="foto" src="harm.jpg" alt="Harm Begeman" width="720" height="720">
 <div>
 <p class="label">Even voorstellen</p>
 <h1>Ik ben Harm</h1>
@@ -534,7 +534,8 @@ cite{display:block;margin-top:.7rem;font-size:.85rem;font-style:normal;color:var
 .tarief dt{font-weight:600}.tarief dt span{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}.tarief dd{margin:0;font-weight:700;white-space:nowrap}
 .over{display:grid;grid-template-columns:minmax(12rem,17rem) 1fr;gap:2.5rem;align-items:center}.over>*{min-width:0}
 .foto{aspect-ratio:1/1;background:#fff;border:3px dashed var(--blauw-m);border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center;padding:1rem}
-img.foto{border:.4rem solid #fff;padding:0;object-fit:cover;width:100%;box-shadow:0 6px 20px rgba(29,78,121,.18)}
+.met-foto{display:flex;align-items:center;gap:.9rem}.met-foto img{width:3.6rem;height:3.6rem;border-radius:50%;object-fit:cover;border:.2rem solid #fff;box-shadow:0 2px 8px rgba(29,78,121,.2)}
+img.foto{height:auto;aspect-ratio:1/1;border:.4rem solid #fff;padding:0;object-fit:cover;width:100%;box-shadow:0 6px 20px rgba(29,78,121,.18)}
 .cta{background:#fff;padding-top:1rem}.blauw+.cta{padding-top:3.25rem}.cta p{margin:0}.cta-in{background:var(--blauw);border-radius:1.4rem;padding:2rem 2.2rem!important;max-width:57.5rem}
 .cta-in{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;align-items:center;justify-content:space-between}.cta-in>div{max-width:34rem}.cta-in>div p{opacity:.95}
 
