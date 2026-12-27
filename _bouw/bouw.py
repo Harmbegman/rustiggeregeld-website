@@ -136,7 +136,7 @@ page('index.html', 'Hulp bij post, administratie en geldzaken, bij u thuis', 'Ru
 <div>
 <p class="label">Zeist en omgeving · bij u thuis</p>
 <h1>Rust in uw post, administratie en geldzaken</h1>
-<p class="groot-tekst">Ik kom bij u thuis, met tijd en aandacht. We zetten een kop koffie, pakken de stapel erbij en regelen het samen, in uw tempo. U houdt zelf de regie.</p>
+<p class="groot-tekst">Ik kom bij u thuis en neem de tijd voor u. We zetten een kop koffie, pakken de stapel erbij en regelen het samen in uw tempo. U houdt zelf de regie.</p>
 <p><a class="knop" href="kennismaking.html">Vraag een gratis kennismaking aan</a></p>
 <p class="klein">Overdag en 's avonds · antwoord binnen twee werkdagen</p>
 </div>
@@ -166,7 +166,7 @@ page('index.html', 'Hulp bij post, administratie en geldzaken, bij u thuis', 'Ru
 <section class="wit"><div class="wrap">
 <h2 class="midden">Zo werkt het</h2>
 <ol class="stappen rij">
-  <li><h3>Gratis kennismaking</h3><p>U beantwoordt een paar korte vragen. Daarna bel of mail ik u, en zeg ik eerlijk of ik u kan helpen.</p></li>
+  <li><h3>Gratis kennismaking</h3><p>U beantwoordt een paar korte vragen. Daarna bel of mail ik u en zeg ik eerlijk of ik u kan helpen.</p></li>
   <li><h3>Heldere afspraak</h3><p>U krijgt vooraf op papier wat we gaan doen, hoe lang het duurt en wat het kost.</p></li>
   <li><h3>Bezoek bij u thuis</h3><p>We beginnen met wat haast heeft en regelen het samen, stap voor stap.</p></li>
   <li><h3>U houdt overzicht</h3><p>U krijgt op papier wat er geregeld is. Een week later bel ik u om te horen hoe het gaat.</p></li>
@@ -178,7 +178,7 @@ page('index.html', 'Hulp bij post, administratie en geldzaken, bij u thuis', 'Ru
 {HUIS}
 <div>
 <h2>Veilig en vertrouwd</h2>
-<p>U laat iemand binnen bij uw post en uw geldzaken. Dan wilt u zeker weten dat het goed zit. Daarom raak ik uw geld, bankpas en wachtwoorden nooit aan, en is een familielid altijd welkom bij het eerste bezoek.</p>
+<p>U laat iemand binnen bij uw post en uw geldzaken. Dan wilt u zeker weten dat het goed zit. Daarom raak ik uw geld, uw bankpas en uw wachtwoorden nooit aan. Een familielid is altijd welkom bij het eerste bezoek.</p>
 <p>U weet vooraf wat het kost. Ik heb een Verklaring Omtrent het Gedrag en ben aangesloten bij een onafhankelijke klachtenregeling.</p>
 <p class="met-foto"><img src="harm.jpg" alt="" width="72" height="72"><a class="link" href="over.html">Maak kennis met Harm</a></p>
 </div>
@@ -192,7 +192,7 @@ page('hulp.html', 'Waarmee ik help', 'Hulp bij post, administratie, budgetteren,
 <section class="kop"><div class="wrap kop-in">
 <div>
 <h1>Waarmee ik help</h1>
-<p class="groot-tekst">Alles wat met papieren, geld en instanties te maken heeft. Klein of groot, één keer of vaker. We doen het samen, zodat u het daarna zelf weer kunt.</p>
+<p class="groot-tekst">Ik help bij alles wat met papieren, geld en instanties te maken heeft. Dat kan iets kleins of iets groots zijn, één keer of vaker. We doen het samen, zodat u het daarna zelf weer kunt.</p>
 </div>
 {CHECK}
 </div></section>
@@ -201,30 +201,30 @@ page('hulp.html', 'Waarmee ik help', 'Hulp bij post, administratie, budgetteren,
 <h2>Voor uzelf</h2>
 <div class="blokken">
   <div class="kaart">{I_POST}<h3>Administratie op orde</h3><p>We zoeken uw post en brieven uit en maken een overzichtelijk systeem. Met een vast moment in de week blijft u daarna bij.</p></div>
-  <div class="kaart">{I_GELD}<h3>Budgetteren</h3><p>Samen maken we een begroting. U ziet uw vaste lasten, krijgt een betaalritme en potjes die voor u werken.</p></div>
+  <div class="kaart">{I_GELD}<h3>Budgetteren</h3><p>Samen maken we een begroting. U ziet uw vaste lasten en krijgt een betaalritme en potjes die bij u passen.</p></div>
   <div class="kaart">{I_PAPIER}<h3>Toeslagen en regelingen</h3><p>We lopen na of u geld misloopt, zoals zorgtoeslag, huurtoeslag of kwijtschelding. U vraagt zelf aan en ik help u erbij.</p></div>
-  <div class="kaart">{I_KLOK}<h3>Achterstanden</h3><p>We brengen achterstanden rustig in beeld en bereiden een betalingsregeling voor, die u zelf aanvraagt.</p></div>
-  <div class="kaart">{I_DIGI}<h3>Digitaal en veilig</h3><p>DigiD, online formulieren, Mijn Belastingdienst en veilig internetbankieren. U leert ook oplichting herkennen.</p></div>
-  <div class="kaart">{I_BEL}<h3>Afspraken en weekstructuur</h3><p>Samen bellen met instanties, afspraken bijhouden en een planning maken die u zelf kunt volhouden.</p></div>
-  <div class="kaart">{I_MAP}<h3>Mijn belangrijke papieren</h3><p>Eén map met uw polissen, contracten, vaste lasten en contactpersonen. Zo weet ook uw familie waar alles ligt.</p></div>
-  <div class="kaart">{I_SLOT}<h3>Pgb-administratie</h3><p>Zorgovereenkomsten, declaraties en brieven van de SVB of het zorgkantoor. U blijft zelf budgethouder.</p></div>
+  <div class="kaart">{I_KLOK}<h3>Achterstanden</h3><p>We brengen achterstanden rustig in beeld en bereiden een betalingsregeling voor. Die vraagt u zelf aan.</p></div>
+  <div class="kaart">{I_DIGI}<h3>Digitaal en veilig</h3><p>Hulp bij DigiD, online formulieren, Mijn Belastingdienst en veilig internetbankieren. U leert ook hoe u oplichting herkent.</p></div>
+  <div class="kaart">{I_BEL}<h3>Afspraken en weekstructuur</h3><p>We bellen samen met instanties, houden afspraken bij en maken een planning die u zelf kunt volhouden.</p></div>
+  <div class="kaart">{I_MAP}<h3>Mijn belangrijke papieren</h3><p>We maken één map met uw polissen, contracten, vaste lasten en contactpersonen. Zo weet ook uw familie waar alles ligt.</p></div>
+  <div class="kaart">{I_SLOT}<h3>Pgb-administratie</h3><p>Hulp bij zorgovereenkomsten, declaraties en brieven van de SVB of het zorgkantoor. U blijft zelf budgethouder.</p></div>
 </div>
 </div></section>
 
 <section class="blauw" id="ouder">{GOLF}<div class="wrap duo">
 <div>
 <h2>Voor uw vader of moeder</h2>
-<p>Veel kinderen regelen dit voor een ouder. U woont misschien verder weg of heeft het druk, en u wilt dat er iemand rustig meekijkt.</p>
+<p>Veel kinderen regelen dit voor een ouder. Misschien woont u verder weg of heeft u het druk en wilt u dat er iemand rustig meekijkt.</p>
 <p>U kunt de kennismaking aanvragen en de factuur betalen. Bij het eerste bezoek bent u van harte welkom, ook via beeldbellen. Uw vader of moeder beslist zelf of het bezoek doorgaat en wat ik met u deel. Als uw ouder dat wil, krijgt u na elk bezoek een korte update.</p>
 </div>
-<div class="kaart zacht">{I_HART}<h3>Twijfelt u of het nodig is?</h3><p>Doe samen de gratis check "Mis ik regelingen of toeslagen?". Tien vragen, drie minuten.</p><p><a class="link" href="checklist.html">Open de checklist</a></p></div>
+<div class="kaart zacht">{I_HART}<h3>Twijfelt u of het nodig is?</h3><p>Doe samen de gratis check "Mis ik regelingen of toeslagen?". Het zijn tien vragen en het kost drie minuten.</p><p><a class="link" href="checklist.html">Open de checklist</a></p></div>
 </div></section>
 
 <section class="wit" id="mantelzorg"><div class="wrap duo">
 <div>
 <h2>Voor mantelzorgers</h2>
 <p>Zorgt u voor een naaste? Dan komt er veel papierwerk bij. Ik regel dat met u, zodat u tijd overhoudt om te zorgen.</p>
-<p>Ik help u een Wmo-melding en het keukentafelgesprek voor te bereiden, en ga mee als u dat wilt. Ook bij een aanvraag voor langdurige zorg, een budgetplan voor een pgb of een overzicht van wie in de familie wat doet, kunt u op mij rekenen.</p>
+<p>Ik help u bij het voorbereiden van een Wmo-melding en het keukentafelgesprek. Als u dat wilt, ga ik mee. U kunt ook op mij rekenen bij een aanvraag voor langdurige zorg, een budgetplan voor een pgb of een overzicht van wie in de familie wat doet.</p>
 <p class="tip">Werkt u naast uw mantelzorg? Vraag uw werkgever of hij deze hulp vergoedt.</p>
 </div>
 <div>
@@ -235,7 +235,7 @@ page('hulp.html', 'Waarmee ik help', 'Hulp bij post, administratie, budgetteren,
 
 <section class="blauw">{GOLF}<div class="wrap smal">
 <h2>Wat ik niet doe</h2>
-<p>Ik beheer geen geld en regel geen schulden met schuldeisers. Dat doen een bewindvoerder en de gemeente, en ik help u graag de weg daarheen te vinden. Ik log nooit in met uw DigiD, pincode of wachtwoord, en ik geef geen advies over leningen, verzekeringen of beleggingen.</p>
+<p>Ik beheer geen geld en regel geen schulden met schuldeisers. Dat doen een bewindvoerder en de gemeente. Ik help u wel graag de weg daarheen te vinden. Ik log nooit in met uw DigiD, pincode of wachtwoord. Ook geef ik geen advies over leningen, verzekeringen of beleggingen.</p>
 </div></section>
 {CTA}''')
 
@@ -244,16 +244,16 @@ page('prijzen.html', 'Prijzen', 'Vaste prijzen voor hulp aan huis: basisbezoek �
 <section class="kop"><div class="wrap kop-in">
 <div>
 <h1>Prijzen</h1>
-<p class="groot-tekst">Vaste prijzen, vooraf op papier. U zit nergens aan vast: u bepaalt zelf of er een vervolg komt.</p>
+<p class="groot-tekst">Ik werk met vaste prijzen, die u vooraf op papier krijgt. U zit nergens aan vast en bepaalt zelf of er een vervolg komt.</p>
 </div>
 {REKEN}
 </div></section>
 
 <section class="wit"><div class="wrap">
 <div class="prijzen">
-  <div class="prijs"><h2>Kennismaking</h2><p class="bedrag">Gratis</p><p>Een kort gesprek. Waar loopt u tegenaan, en past mijn hulp bij u?</p></div>
-  <div class="prijs"><h2>Basisbezoek</h2><p class="bedrag">€ 150 <span>2 uur</span></p><p>Twee uur samen aan de slag met wat u het belangrijkst vindt. Meestal is één zaak dan afgerond. U houdt een afsprakenblad, en een week later bel ik u na.</p></div>
-  <div class="prijs uit"><p class="strik">Goed begin</p><h2>Startbezoek</h2><p class="bedrag">€ 225 <span>3 uur</span></p><p>Voor als er meer uit te zoeken is. Met een overzicht van uw inkomsten en vaste lasten, en de check of u toeslagen of regelingen misloopt.</p></div>
+  <div class="prijs"><h2>Kennismaking</h2><p class="bedrag">Gratis</p><p>In een kort gesprek bespreken we waar u tegenaan loopt en of mijn hulp bij u past.</p></div>
+  <div class="prijs"><h2>Basisbezoek</h2><p class="bedrag">€ 150 <span>2 uur</span></p><p>We gaan twee uur samen aan de slag met wat u het belangrijkst vindt. Meestal is één zaak dan afgerond. U krijgt een afsprakenblad en een week later bel ik u.</p></div>
+  <div class="prijs uit"><p class="strik">Goed begin</p><h2>Startbezoek</h2><p class="bedrag">€ 225 <span>3 uur</span></p><p>Voor als er meer uit te zoeken is. U krijgt een overzicht van uw inkomsten en vaste lasten. Ook kijken we of u toeslagen of regelingen misloopt.</p></div>
 </div>
 </div></section>
 
@@ -272,17 +272,17 @@ page('prijzen.html', 'Prijzen', 'Vaste prijzen voor hulp aan huis: basisbezoek �
 </div>
 <div class="kaart wit-kaart">
 <h2>Goed om te weten</h2>
-<p><strong>Wat zit erin.</strong> De afgesproken tijd bij u thuis, een kwartier voorbereiding, het afsprakenblad en, bij een los bezoek of het startbezoek, één keer nabellen. Reizen in Zeist en tot ongeveer 5 kilometer daarbuiten is inbegrepen.</p>
+<p><strong>Wat zit erin.</strong> In de prijs zitten de afgesproken tijd bij u thuis, een kwartier voorbereiding en het afsprakenblad. Na een los bezoek of het startbezoek bel ik u één keer na. Reizen in Zeist en tot ongeveer 5 kilometer daarbuiten is inbegrepen.</p>
 <p><strong>Verder weg.</strong> Woont u 5 tot 15 kilometer van Zeist, dan betaalt u € 15 reiskosten per bezoek. Tussen 15 en 25 kilometer is dat € 30. Verder weg kom ik alleen in overleg.</p>
-<p><strong>Meer tijd nodig.</strong> Dan overleggen we eerst. Extra tijd, of werk dat ik op uw verzoek tussen de bezoeken door doe, kost € 37,50 per half uur.</p>
-<p><strong>Betalen.</strong> Bij uw eerste afspraak vraag ik een aanbetaling van € 50, die van de factuur afgaat. De rest betaalt u binnen 14 dagen na het bezoek.</p>
+<p><strong>Meer tijd nodig.</strong> Dan overleggen we eerst. Extra tijd kost € 37,50 per half uur. Dat geldt ook voor werk dat ik op uw verzoek tussen de bezoeken door doe.</p>
+<p><strong>Betalen.</strong> Bij uw eerste afspraak vraag ik een aanbetaling van € 50. Dat bedrag gaat van de factuur af. De rest betaalt u binnen 14 dagen na het bezoek.</p>
 <p><strong>Afzeggen.</strong> Dat kan kosteloos tot 24 uur vooraf. Daarna betaalt u het afgesproken bezoek, behalve bij een ziekenhuisopname of overlijden in uw naaste omgeving.</p>
 <p><a class="link" href="voorwaarden.html">Lees de algemene voorwaarden</a></p>
 </div>
 </div></section>
 
 <section class="wit"><div class="wrap drie">
-<div><h2>Een pgb?</h2><p>Wilt u mijn begeleiding uit een persoonsgebonden budget voor langdurige zorg betalen? Neem contact op. We beginnen pas als de hulp binnen uw budget past en de zorgovereenkomst is goedgekeurd.</p></div>
+<div><h2>Een pgb?</h2><p>Wilt u mijn begeleiding uit een persoonsgebonden budget voor langdurige zorg betalen? Neem dan contact op. We beginnen pas als de hulp binnen uw budget past en de zorgovereenkomst is goedgekeurd.</p></div>
 <div><h2>Te duur voor u?</h2><p>Dan wijs ik u graag de weg naar gratis hulp, zoals Sociaal Raadslieden of het Sociaal Team van uw gemeente.</p><p><a class="link" href="hulpmiddelen.html#gratis">Bekijk de gratis hulp</a></p></div>
 </div></section>
 {CTA}''')
@@ -295,19 +295,19 @@ page('over.html', 'Over mij', 'Harm Begeman uit Zeist: ambulant begeleider en bu
 <p class="label">Even voorstellen</p>
 <h1>Ik ben Harm</h1>
 <p class="groot-tekst">Harm Begeman, geboren in 1980 in Utrecht. Ik woon in Zeist en help mensen in Zeist en omgeving.</p>
-<p>Mensen noemen mij rustig en hartelijk. Ik neem de tijd, luister eerst en werk in uw tempo. Ik werk graag volgens een plan, zodat u weet waar u aan toe bent, maar ik ben flexibel als het anders loopt. Wat ik hoor en zie, blijft tussen ons.</p>
+<p>Mensen noemen mij rustig en hartelijk. Ik neem de tijd, luister eerst en werk in uw tempo. Ik werk graag volgens een plan, zodat u weet waar u aan toe bent. Loopt het anders, dan pas ik me aan. Wat ik hoor en zie, blijft tussen ons.</p>
 </div>
 </div></section>
 
 <section class="wit"><div class="wrap duo">
 <div>
 <h2>Waarom ik dit doe</h2>
-<p>In mijn werk kom ik dagelijks bij mensen thuis. Ik zie hoe een stapel post, onduidelijke rekeningen of een website waar je niet uitkomt iemand onrust kunnen geven. En ik zie hoe opgelucht mensen zijn als het weer geregeld is. Daarom ben ik Rustig geregeld gestart.</p>
-<p>U hoeft zich nergens voor te schamen. Bijna iedereen loopt weleens vast in brieven, formulieren en regels. Ik oordeel niet, ik zeg eerlijk wat ik wel en niet voor u kan doen, en ik kom mijn afspraken na.</p>
+<p>In mijn werk kom ik dagelijks bij mensen thuis. Ik zie hoeveel onrust een stapel post, een onduidelijke rekening of een lastige website kan geven. Ik zie ook hoe opgelucht mensen zijn als het weer geregeld is. Daarom ben ik <em>Rustig geregeld</em> gestart.</p>
+<p>Bijna iedereen loopt weleens vast in brieven, formulieren en regels. Ik oordeel niet. Ik zeg eerlijk wat ik wel en niet voor u kan doen en ik kom mijn afspraken na.</p>
 </div>
 <div>
 <h2>Mijn achtergrond</h2>
-<p>Op latere leeftijd heb ik bewust voor dit werk gekozen. In 2017 volgde ik de opleiding tot budgetcoach bij LearnCare Academy, volgens de norm NEN 8048. In 2022 ben ik de zorg in gegaan als verzorgende, en sinds 2026 werk ik als ambulant begeleider. Daarnaast volg ik de opleiding tot persoonlijk begeleider.</p>
+<p>Op latere leeftijd heb ik bewust voor dit werk gekozen. In 2017 volgde ik de opleiding tot budgetcoach bij LearnCare Academy, volgens de norm NEN 8048. In 2022 ben ik in de zorg gaan werken als verzorgende. Sinds 2026 werk ik als ambulant begeleider. Daarnaast volg ik de opleiding tot persoonlijk begeleider.</p>
 </div>
 </div></section>
 
@@ -323,7 +323,7 @@ page('over.html', 'Over mij', 'Harm Begeman uit Zeist: ambulant begeleider en bu
 
 <section class="wit"><div class="wrap smal">
 <h2>Goed om te weten</h2>
-<p>Ik heb een Verklaring Omtrent het Gedrag voor zorg en welzijn, die u mag inzien. Ik ben aangesloten bij een onafhankelijke klachtenregeling en geschilleninstantie en verzekerd voor beroepsaansprakelijkheid. Rustig geregeld is een dienst van Harmzorg, ingeschreven bij de Kamer van Koophandel onder nummer 93595050.</p>
+<p>Ik heb een Verklaring Omtrent het Gedrag voor zorg en welzijn. Die mag u inzien. Ik ben aangesloten bij een onafhankelijke klachtenregeling en geschilleninstantie. Ook ben ik verzekerd voor beroepsaansprakelijkheid. <em>Rustig geregeld</em> is een dienst van Harmzorg, ingeschreven bij de Kamer van Koophandel onder nummer 93595050.</p>
 <p>Ik werk in Zeist, De Bilt, Bunnik, Driebergen-Rijsenburg, Soest en Utrecht-Oost, overdag en 's avonds.</p>
 </div></section>
 {CTA}''')
@@ -333,21 +333,21 @@ page('hulpmiddelen.html', 'Gratis hulpmiddelen', 'Gratis checklist, uitleg bij l
 <section class="kop"><div class="wrap kop-in">
 <div>
 <h1>Gratis hulpmiddelen</h1>
-<p class="groot-tekst">Hiermee kunt u vandaag al zelf aan de slag. Printen mag, doorgeven ook.</p>
+<p class="groot-tekst">Hiermee kunt u vandaag al zelf aan de slag. U mag alles printen en doorgeven.</p>
 </div>
 {CHECK}
 </div></section>
 <section class="wit"><div class="wrap">
 <div class="keuze twee">
-  <a class="tegel" href="checklist.html">{I_PAPIER}<strong>Mis ik regelingen of toeslagen?</strong><span>Tien vragen, drie minuten. Voor uzelf of voor uw vader of moeder.</span></a>
-  <a class="tegel" href="brieven.html">{I_POST}<strong>Uitleg bij lastige brieven</strong><span>Een aanmaning, toeslag terugbetalen of een brief van het CAK.</span></a>
+  <a class="tegel" href="checklist.html">{I_PAPIER}<strong>Mis ik regelingen of toeslagen?</strong><span>Tien vragen in drie minuten, voor uzelf of voor uw vader of moeder.</span></a>
+  <a class="tegel" href="brieven.html">{I_POST}<strong>Uitleg bij lastige brieven</strong><span>Over een aanmaning, het terugbetalen van toeslag en een brief van het CAK.</span></a>
   <a class="tegel" href="mijn-begroting.pdf">{I_GELD}<strong>Mijn begroting per maand</strong><span>Een invulblad om te printen en met pen in te vullen.</span></a>
   <a class="tegel" href="kalender.html">{I_KLOK}<strong>Wat komt er wanneer?</strong><span>Een jaarkalender met één tip per maand.</span></a>
 </div>
 </div></section>
 <section class="blauw" id="gratis">{GOLF}<div class="wrap">
 <h2>Liever eerst gratis hulp?</h2>
-<p class="smal-tekst">Niet iedereen heeft betaalde hulp nodig. Gaat het om één formulier, of is uw budget krap? In Zeist kunt u hier terecht. Woont u ergens anders, dan heeft uw gemeente vergelijkbare loketten.</p>
+<p class="smal-tekst">Niet iedereen heeft betaalde hulp nodig. Gaat het om één formulier of is uw budget krap? Dan kunt u in Zeist hier terecht. Woont u ergens anders, dan heeft uw gemeente vergelijkbare loketten.</p>
 <div class="vier">
   <div class="kaart"><h3>Eén brief of regeling</h3><p>Sociaal Raadslieden Zeist geeft gratis advies.</p></div>
   <div class="kaart"><h3>U loopt steeds vast</h3><p>Sociaal Team Zeist, 030 69 87 222, op werkdagen van 9.00 tot 17.00 uur.</p></div>
@@ -375,13 +375,11 @@ page('contact.html', 'Contact', 'Vraag een gratis kennismaking aan bij Rustig ge
 <div>
 <h2>Of stuur een mail</h2>
 <p><a class="groot-link" href="mailto:info@rustiggeregeld.nl?subject=Kennismaking">info@rustiggeregeld.nl</a></p>
-<p>U krijgt binnen twee werkdagen antwoord. Belt u liever? Zet uw telefoonnummer en een handig moment in de mail, dan bel ik u terug. Neemt u contact op namens uw vader of moeder? Ook dan hoor ik graag van u.</p>
+<p>U krijgt binnen twee werkdagen antwoord. Wilt u liever bellen? Zet dan uw telefoonnummer en een handig moment in de mail. Ik bel u terug. Neemt u contact op namens uw vader of moeder? Ook dan hoor ik graag van u.</p>
 <p class="klein">Stuur bij het eerste contact geen brieven, foto's van documenten, wachtwoorden of medische gegevens mee.</p>
 </div>
 </div></section>
-<section class="blauw">{GOLF}<div class="wrap smal">
-<p>Ik werk met maximaal zes vaste klanten tegelijk, zodat ik echt tijd voor u heb. Is mijn agenda vol, dan hoort u eerlijk wanneer ik weer ruimte heb.</p>
-</div></section>''')
+''')
 
 # ---------- Vragenlijst ----------
 page('kennismaking.html','Gratis kennismaking aanvragen','Beantwoord een paar korte vragen voor een gratis kennismaking met Rustig geregeld.','''
