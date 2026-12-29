@@ -83,8 +83,13 @@ I_KLOK = icoon('<circle cx="24" cy="24" r="12" fill="#fff" stroke="#1d4e79" stro
 GOLF = '<svg class="golf" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c200 40 400-30 600 0s400 30 600 0v30H0z" fill="currentColor"/></svg>'
 
 
+LD = '{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Rustig geregeld", "alternateName": "Harmzorg", "url": "https://rustiggeregeld.nl/", "image": "https://rustiggeregeld.nl/harm.jpg", "email": "info@rustiggeregeld.nl", "description": "Hulp aan huis bij post, administratie, geldzaken en digitale zaken in Zeist en omgeving.", "founder": {"@type": "Person", "name": "Harm Begeman"}, "address": {"@type": "PostalAddress", "addressLocality": "Zeist", "addressRegion": "Utrecht", "addressCountry": "NL"}, "areaServed": ["Zeist", "Bilthoven", "De Bilt", "Driebergen", "Bunnik", "Soest", "Utrechtse Heuvelrug"], "priceRange": "€ 40 - € 225"}'
+
+
 def page(fn, title, desc, body, extra=''):
     nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == fn else ""}>{t}</a>' for h, t in NAV)
+    canon = 'https://rustiggeregeld.nl/' + ('' if fn == 'index.html' else fn[:-5])
+    ld = ('<script type="application/ld+json">' + LD + '</script>\n') if fn == 'index.html' else ''
     html = f'''<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -92,7 +97,15 @@ def page(fn, title, desc, body, extra=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | Rustig geregeld</title>
 <meta name="description" content="{desc}">
-<link rel="stylesheet" href="stijl.css">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Rustig geregeld">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="https://rustiggeregeld.nl/harm.jpg">
+{ld}<link rel="stylesheet" href="stijl.css">
 </head>
 <body>
 <a class="skip" href="#inhoud">Direct naar de inhoud</a>
