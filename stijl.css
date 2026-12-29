@@ -61,6 +61,7 @@ cite{display:block;margin-top:.7rem;font-size:.85rem;font-style:normal;color:var
 .prijs{background:var(--bg);border:1px solid var(--line);border-radius:1.1rem;padding:1.5rem;position:relative}
 .prijs.uit{background:var(--blauw);border:3px solid var(--accent)}
 .strik{position:absolute;top:-.9rem;right:1rem;background:var(--accent);color:#fff;font-weight:700;font-size:.8rem;border-radius:2rem;padding:.2rem .8rem;margin:0}
+.tussen{margin:2.2rem 0 1rem}.prijsnoot{margin:1.2rem 0 0}.smal-blok>.kaart{max-width:44rem;margin:0 auto}
 .prijs h2{font-size:1.2rem;margin:0 0 .2rem}.prijs p:last-child{margin:0}
 .bedrag{font-size:2rem;font-weight:800;margin:0 0 .5rem;color:var(--accent-d)}.bedrag span{font-size:.85rem;font-weight:400;color:var(--muted)}
 .tarief{margin:0 0 1rem}.tarief>div{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;border-bottom:1px solid var(--blauw-m);padding:.7rem 0}

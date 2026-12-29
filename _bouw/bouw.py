@@ -240,7 +240,7 @@ page('hulp.html', 'Waarmee ik help', 'Hulp bij post, administratie, budgetteren,
 {CTA}''')
 
 # ---------- Prijzen ----------
-page('prijzen.html', 'Prijzen', 'Vaste prijzen voor hulp aan huis: basisbezoek € 150, startbezoek € 225. Vooraf duidelijk wat u krijgt.', f'''
+page('prijzen.html', 'Prijzen', 'Vaste prijzen voor hulp aan huis: één zaak regelen € 150, alles op een rij € 225. Vooraf duidelijk wat u krijgt.', f'''
 <section class="kop"><div class="wrap kop-in">
 <div>
 <h1>Prijzen</h1>
@@ -251,31 +251,26 @@ page('prijzen.html', 'Prijzen', 'Vaste prijzen voor hulp aan huis: basisbezoek �
 
 <section class="wit"><div class="wrap">
 <div class="prijzen">
-  <div class="prijs"><h2>Kennismaking</h2><p class="bedrag">Gratis</p><p>In een kort gesprek bespreken we waar u tegenaan loopt en of mijn hulp bij u past.</p></div>
-  <div class="prijs"><h2>Basisbezoek</h2><p class="bedrag">€ 150 <span>2 uur</span></p><p>We gaan twee uur samen aan de slag met wat u het belangrijkst vindt. Meestal is één zaak dan afgerond. U krijgt een afsprakenblad en een week later bel ik u.</p></div>
-  <div class="prijs uit"><p class="strik">Goed begin</p><h2>Startbezoek</h2><p class="bedrag">€ 225 <span>3 uur</span></p><p>Voor als er meer uit te zoeken is. U krijgt een overzicht van uw inkomsten en vaste lasten. Ook kijken we of u toeslagen of regelingen misloopt.</p></div>
+  <div class="prijs"><h2>Kennismaking</h2><p class="bedrag">Gratis <span>15 minuten bellen</span></p><p>We bespreken waar u tegenaan loopt en of mijn hulp bij u past.</p></div>
+  <div class="prijs"><h2>Brief-check</h2><p class="bedrag">€ 40 <span>op afstand</span></p><p>U mailt een foto van één brief. Ik bel u binnen twee werkdagen een half uur en leg uit wat er staat, wat u moet doen en vóór welke datum.</p></div>
 </div>
+<h2 class="tussen">Hulp bij u thuis</h2>
+<div class="prijzen">
+  <div class="prijs"><h2>Eén zaak regelen</h2><p class="bedrag">€ 150 <span>2 uur</span></p><p>We gaan twee uur samen aan de slag met wat u het belangrijkst vindt. Meestal is die zaak dan afgerond. U krijgt een afsprakenblad en een week later bel ik u.</p></div>
+  <div class="prijs uit"><p class="strik">Goed begin</p><h2>Alles op een rij</h2><p class="bedrag">€ 225 <span>3 uur</span></p><p>Voor als er meer uit te zoeken is. U krijgt een overzicht van uw inkomsten en vaste lasten. Ook kijken we of u toeslagen of regelingen misloopt.</p></div>
+  <div class="prijs"><h2>Vaste hulp</h2><p class="bedrag">€ 150 <span>per bezoek van 2 uur</span></p><p>Ik kom op een vast moment, bijvoorbeeld elke twee weken of elke maand. Zo blijft uw administratie bij.</p></div>
+</div>
+<p class="klein prijsnoot">U betaalt geen btw bovenop deze prijzen. Heeft u een andere vraag, bijvoorbeeld over pgb-administratie? Dan maken we in overleg een afspraak op maat.</p>
 </div></section>
 
-<section class="blauw">{GOLF}<div class="wrap duo">
-<div>
-<h2>Meer mogelijkheden</h2>
-<dl class="tarief">
-  <div><dt>Traject "Grip op geld"<span>3 bezoeken van 2 uur</span></dt><dd>€ 420</dd></div>
-  <div><dt>Vast moment<span>bijvoorbeeld elke 2 weken 2 uur</span></dt><dd>€ 150 per bezoek</dd></div>
-  <div><dt>Kort contact op afstand<span>30 minuten bellen of beeldbellen</span></dt><dd>€ 40</dd></div>
-  <div><dt>Pgb-administratie<span>minimaal 1 uur per keer</span></dt><dd>€ 75 per uur</dd></div>
-  <div><dt>Regelhulp voor mantelzorgers<span>dit is een basisbezoek van 2 uur</span></dt><dd>€ 150</dd></div>
-  <div><dt>Hulp na een ingrijpende gebeurtenis<span>dit is een startbezoek van 3 uur</span></dt><dd>€ 225</dd></div>
-</dl>
-<p class="klein">U betaalt geen btw bovenop deze prijzen.</p>
-</div>
+<section class="blauw">{GOLF}<div class="wrap smal-blok">
 <div class="kaart wit-kaart">
 <h2>Goed om te weten</h2>
-<p><strong>Wat zit erin.</strong> In de prijs zitten de afgesproken tijd bij u thuis, een kwartier voorbereiding en het afsprakenblad. Na een los bezoek of het startbezoek bel ik u één keer na. Reizen in Zeist en tot ongeveer 5 kilometer daarbuiten is inbegrepen.</p>
+<p><strong>Wat zit erin.</strong> In de prijs van een bezoek zitten de afgesproken tijd bij u thuis, een kwartier voorbereiding en het afsprakenblad. Na een los bezoek bel ik u één keer na. Reizen in Zeist en tot ongeveer 5 kilometer daarbuiten is inbegrepen.</p>
 <p><strong>Verder weg.</strong> Woont u 5 tot 15 kilometer van Zeist, dan betaalt u € 15 reiskosten per bezoek. Tussen 15 en 25 kilometer is dat € 30. Verder weg kom ik alleen in overleg.</p>
 <p><strong>Meer tijd nodig.</strong> Dan overleggen we eerst. Extra tijd kost € 37,50 per half uur. Dat geldt ook voor werk dat ik op uw verzoek tussen de bezoeken door doe.</p>
-<p><strong>Betalen.</strong> Bij uw eerste afspraak vraag ik een aanbetaling van € 50. Dat bedrag gaat van de factuur af. De rest betaalt u binnen 14 dagen na het bezoek.</p>
+<p><strong>Betalen.</strong> U betaalt aan het eind van het bezoek met een betaalverzoek. Lukt dat niet, dan maakt u het bedrag binnen 7 dagen over. Een aanbetaling van € 50 vraag ik alleen als u verder dan 15 kilometer van Zeist woont, of als een eerdere afspraak zonder bericht niet doorging.</p>
+<p><strong>Herinnering.</strong> De dag voor het bezoek krijgt u een bericht ter herinnering.</p>
 <p><strong>Afzeggen.</strong> Dat kan kosteloos tot 24 uur vooraf. Daarna betaalt u het afgesproken bezoek, behalve bij een ziekenhuisopname of overlijden in uw naaste omgeving.</p>
 <p><a class="link" href="voorwaarden.html">Lees de algemene voorwaarden</a></p>
 </div>
@@ -398,6 +393,7 @@ page('kennismaking.html','Gratis kennismaking aanvragen','Beantwoord een paar ko
 <fieldset><legend>2. Waar gaat het om?</legend>
 <p class="klein">U mag meer vakjes aankruisen.</p>
 <label><input type="checkbox" name="hulp" value="Een brief of rekening die ik niet begrijp"> Een brief of rekening die ik niet begrijp</label>
+<label><input type="checkbox" name="hulp" value="Ik wil een Brief-check van 40 euro"> Ik wil een Brief-check op afstand (€ 40)</label>
 <label><input type="checkbox" name="hulp" value="Mijn post en administratie op orde brengen"> Mijn post en administratie op orde brengen</label>
 <label><input type="checkbox" name="hulp" value="Overzicht in mijn geldzaken"> Overzicht in mijn geldzaken</label>
 <label><input type="checkbox" name="hulp" value="Toeslagen en regelingen"> Toeslagen en regelingen</label>
@@ -538,6 +534,7 @@ cite{display:block;margin-top:.7rem;font-size:.85rem;font-style:normal;color:var
 .prijs{background:var(--bg);border:1px solid var(--line);border-radius:1.1rem;padding:1.5rem;position:relative}
 .prijs.uit{background:var(--blauw);border:3px solid var(--accent)}
 .strik{position:absolute;top:-.9rem;right:1rem;background:var(--accent);color:#fff;font-weight:700;font-size:.8rem;border-radius:2rem;padding:.2rem .8rem;margin:0}
+.tussen{margin:2.2rem 0 1rem}.prijsnoot{margin:1.2rem 0 0}.smal-blok>.kaart{max-width:44rem;margin:0 auto}
 .prijs h2{font-size:1.2rem;margin:0 0 .2rem}.prijs p:last-child{margin:0}
 .bedrag{font-size:2rem;font-weight:800;margin:0 0 .5rem;color:var(--accent-d)}.bedrag span{font-size:.85rem;font-weight:400;color:var(--muted)}
 .tarief{margin:0 0 1rem}.tarief>div{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;border-bottom:1px solid var(--blauw-m);padding:.7rem 0}
