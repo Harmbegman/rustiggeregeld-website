@@ -118,6 +118,6 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true });
   } catch (e) {
     console.log('aanvraag mislukt: ' + (e && e.message));
-    return json({ ok: false, reden: 'verzenden', detail: String((e && e.message) || e).slice(0, 120) }, 500);
+    return json({ ok: false, reden: 'verzenden' }, 500);
   }
 }
