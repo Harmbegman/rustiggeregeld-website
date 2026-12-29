@@ -21,9 +21,9 @@
 
 <section class="kop"><div class="wrap smal">
 <h1>Gratis kennismaking aanvragen</h1>
-<p class="groot-tekst">Beantwoord een paar korte vragen. Zo weet ik wat er speelt en of ik de juiste hulp voor u ben.</p>
+<p class="groot-tekst">Beantwoord vijf korte vragen. Dan weet ik wat er speelt en kan ik me goed voorbereiden voordat ik u bel.</p>
 <p class="klein">Vul geen burgerservicenummer, wachtwoorden, rekeningnummers of medische gegevens in. Weet u een antwoord niet? Sla de vraag dan gerust over.</p>
-<form id="intake" class="formulier">
+<form id="intake" class="formulier" novalidate>
 <fieldset><legend>1. Voor wie zoekt u hulp?</legend>
 <label><input type="radio" name="voorwie" value="Voor mijzelf"> Voor mijzelf</label>
 <label><input type="radio" name="voorwie" value="Voor mijn vader of moeder"> Voor mijn vader of moeder</label>
@@ -31,69 +31,81 @@
 <label class="los">Vraagt u het voor een ander? Weet die persoon ervan en vindt hij of zij het goed?
 <select name="toestemming"><option value="">Maak een keuze</option><option>Ja</option><option>Nog niet</option><option>Niet van toepassing</option></select></label>
 </fieldset>
-<fieldset><legend>2. Waarbij zoekt u hulp?</legend>
+<fieldset><legend>2. Waar gaat het om?</legend>
 <p class="klein">U mag meer vakjes aankruisen.</p>
-<label><input type="checkbox" name="hulp" value="Post en brieven"> Post en brieven</label>
-<label><input type="checkbox" name="hulp" value="Administratie ordenen"> Administratie ordenen</label>
-<label><input type="checkbox" name="hulp" value="Overzicht in geldzaken of budgetteren"> Overzicht in geldzaken of budgetteren</label>
+<label><input type="checkbox" name="hulp" value="Een brief of rekening die ik niet begrijp"> Een brief of rekening die ik niet begrijp</label>
+<label><input type="checkbox" name="hulp" value="Mijn post en administratie op orde brengen"> Mijn post en administratie op orde brengen</label>
+<label><input type="checkbox" name="hulp" value="Overzicht in mijn geldzaken"> Overzicht in mijn geldzaken</label>
 <label><input type="checkbox" name="hulp" value="Toeslagen en regelingen"> Toeslagen en regelingen</label>
-<label><input type="checkbox" name="hulp" value="Betalingsachterstanden"> Betalingsachterstanden</label>
-<label><input type="checkbox" name="hulp" value="Digitale zaken"> Digitale zaken, zoals DigiD of internetbankieren</label>
-<label><input type="checkbox" name="hulp" value="Aanvragen bij gemeente of zorg"> Aanvragen bij de gemeente of voor zorg</label>
-<label><input type="checkbox" name="hulp" value="Pgb-administratie"> Pgb-administratie</label>
-<label><input type="checkbox" name="hulp" value="Na overlijden, scheiding of verhuizing"> Regelwerk na een overlijden, scheiding of verhuizing</label>
+<label><input type="checkbox" name="hulp" value="Een betalingsachterstand"> Een betalingsachterstand</label>
+<label><input type="checkbox" name="hulp" value="DigiD, internetbankieren of online formulieren"> DigiD, internetbankieren of online formulieren</label>
+<label><input type="checkbox" name="hulp" value="Een aanvraag bij de gemeente of voor zorg"> Een aanvraag bij de gemeente of voor zorg</label>
+<label><input type="checkbox" name="hulp" value="Regelwerk na een overlijden, scheiding of verhuizing"> Regelwerk na een overlijden, scheiding of verhuizing</label>
 <label><input type="checkbox" name="hulp" value="Iets anders"> Iets anders</label>
 </fieldset>
-<label class="los">3. Vertel in een paar zinnen wat er speelt.
-<textarea name="situatie" rows="5"></textarea></label>
-<fieldset><legend>4. Is er haast bij?</legend>
-<label><input type="radio" name="haast" value="Ja, er ligt een brief of rekening met een datum binnen twee weken"> Ja, er ligt een brief of rekening met een datum binnen twee weken</label>
-<label><input type="radio" name="haast" value="Een beetje, het moet deze maand"> Een beetje, het moet deze maand</label>
-<label><input type="radio" name="haast" value="Nee, geen haast"> Nee, geen haast</label>
+<fieldset><legend>3. Met welke instantie heeft het te maken?</legend>
+<p class="klein">Kruis aan wat van toepassing is. Zo kan ik alvast uitzoeken wat er mogelijk is.</p>
+<label><input type="checkbox" name="instantie" value="Belastingdienst of Toeslagen"> Belastingdienst of Toeslagen</label>
+<label><input type="checkbox" name="instantie" value="Gemeente"> Gemeente</label>
+<label><input type="checkbox" name="instantie" value="CAK"> CAK</label>
+<label><input type="checkbox" name="instantie" value="SVB of pensioenfonds"> SVB of pensioenfonds</label>
+<label><input type="checkbox" name="instantie" value="Zorgverzekeraar"> Zorgverzekeraar</label>
+<label><input type="checkbox" name="instantie" value="Energie, water of internet"> Energie, water of internet</label>
+<label><input type="checkbox" name="instantie" value="Incassobureau of deurwaarder"> Incassobureau of deurwaarder</label>
+<label><input type="checkbox" name="instantie" value="Bank"> Bank</label>
+<label><input type="checkbox" name="instantie" value="Woningcorporatie of verhuurder"> Woningcorporatie of verhuurder</label>
+<label><input type="checkbox" name="instantie" value="Geen of weet ik niet"> Geen, of dat weet ik niet</label>
 </fieldset>
-<fieldset><legend>5. Krijgt u al hulp bij uw administratie of geldzaken?</legend>
-<label><input type="checkbox" name="alhulp" value="Familie of bekende"> Van familie of een bekende</label>
-<label><input type="checkbox" name="alhulp" value="Bewindvoerder of mentor"> Van een bewindvoerder of mentor</label>
-<label><input type="checkbox" name="alhulp" value="Schuldhulp via de gemeente"> Schuldhulp via de gemeente</label>
-<label><input type="checkbox" name="alhulp" value="Sociaal Team of andere hulpverlener"> Van het Sociaal Team of een andere hulpverlener</label>
-<label><input type="checkbox" name="alhulp" value="Nee"> Nee</label>
+<fieldset><legend>4. Wat is nu het dringendst?</legend>
+<label class="los">Vertel het in een paar zinnen.
+<textarea name="dringend" rows="5"></textarea></label>
+<label class="los">Staat er een datum op een brief of rekening? Zo ja, welke?
+<input type="text" name="datum"></label>
 </fieldset>
-<fieldset><legend>6. Hoe wilt u de hulp betalen?</legend>
-<label><input type="radio" name="betalen" value="Zelf"> Zelf</label>
-<label><input type="radio" name="betalen" value="Familie betaalt"> Een familielid betaalt</label>
-<label><input type="radio" name="betalen" value="Uit een pgb"> Uit een persoonsgebonden budget (pgb)</label>
-<label><input type="radio" name="betalen" value="Weet ik nog niet"> Weet ik nog niet</label>
-</fieldset>
-<fieldset><legend>7. Wanneer past een bezoek u het best?</legend>
-<label><input type="checkbox" name="wanneer" value="Overdag"> Overdag</label>
-<label><input type="checkbox" name="wanneer" value="'s Avonds"> 's Avonds</label>
-<label><input type="checkbox" name="wanneer" value="In het weekend"> In het weekend</label>
-</fieldset>
-<fieldset><legend>8. Uw gegevens</legend>
-<label class="los">Uw naam <input type="text" name="naam" autocomplete="name"></label>
+<fieldset><legend>5. Uw gegevens</legend>
+<label class="los">Uw naam <input type="text" name="naam" autocomplete="name" required></label>
 <label class="los">Woonplaats van degene die hulp krijgt <input type="text" name="woonplaats"></label>
-<label class="los">Telefoonnummer, als u gebeld wilt worden <input type="tel" name="telefoon" autocomplete="tel"></label>
+<label class="los">Telefoonnummer <input type="tel" name="telefoon" autocomplete="tel"></label>
+<label class="los">E-mailadres <input type="email" name="email" autocomplete="email"></label>
 <label class="los">Wanneer mag ik u bellen? <input type="text" name="belmoment"></label>
+<label class="los vangnet" aria-hidden="true">Laat dit veld leeg <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
 </fieldset>
-<p><button class="knop" type="submit">Zet mijn antwoorden in een mail</button></p>
-<p class="klein">Er opent een mail aan info@rustiggeregeld.nl met uw antwoorden. U verstuurt die zelf. U krijgt binnen twee werkdagen antwoord.</p>
+<p id="fout" class="melding" role="alert" hidden></p>
+<p><button class="knop" type="submit" id="verstuur">Verstuur mijn aanvraag</button></p>
+<p class="klein">Uw antwoorden gaan rechtstreeks naar mijn mailbox. U krijgt binnen twee werkdagen antwoord.</p>
 </form>
+<div id="gelukt" class="kaart zacht" role="status" tabindex="-1" hidden>
+<h2>Dank u wel, uw aanvraag is verstuurd</h2>
+<p>Ik neem binnen twee werkdagen contact met u op. U hoeft nu niets meer te doen.</p>
+<p><a class="link" href="index.html">Terug naar de startpagina</a></p>
+</div>
 <div id="klaar" hidden>
-<h2>Opent er geen mail?</h2>
-<p>Kopieer dan de tekst hieronder en stuur die naar <a href="mailto:info@rustiggeregeld.nl">info@rustiggeregeld.nl</a>.</p>
+<h2>Het versturen is niet gelukt</h2>
+<p>Dat ligt niet aan u. Uw antwoorden staan hieronder. Kopieer de tekst en stuur die naar <a href="mailto:info@rustiggeregeld.nl">info@rustiggeregeld.nl</a>.</p>
 <textarea id="tekst" rows="12" readonly></textarea>
 <p><button class="knop licht" type="button" id="kopieer">Kopieer de tekst</button></p>
 </div>
 <p class="klein">Ik gebruik uw antwoorden alleen om contact met u op te nemen en te beoordelen of ik u kan helpen. Lees de <a href="privacy.html">privacyverklaring</a>.</p>
 </div></section>
 <script>
-(function(){var f=document.getElementById('intake');if(!f)return;
-function v(n){var e=f.querySelectorAll('[name="'+n+'"]'),o=[];for(var i=0;i<e.length;i++){var x=e[i];if(x.type==='checkbox'||x.type==='radio'){if(x.checked)o.push(x.value)}else if(x.value.trim())o.push(x.value.trim())}return o.join(', ')||'-'}
+(function(){var f=document.getElementById('intake');if(!f)return;var start=Date.now();
+var VELDEN=['voorwie','toestemming','hulp','instantie','dringend','datum','naam','woonplaats','telefoon','email','belmoment','website'];
+function v(n){var e=f.querySelectorAll('[name="'+n+'"]'),o=[];for(var i=0;i<e.length;i++){var x=e[i];if(x.type==='checkbox'||x.type==='radio'){if(x.checked)o.push(x.value)}else if(x.value.trim())o.push(x.value.trim())}return o.join(', ')}
+function toon(id){var e=document.getElementById(id);e.hidden=false;e.scrollIntoView();if(e.focus)e.focus()}
+function fout(t){var e=document.getElementById('fout');e.textContent=t;e.hidden=false;e.scrollIntoView({block:'center'})}
 f.addEventListener('submit',function(ev){ev.preventDefault();
-var t=['Aanvraag gratis kennismaking','','1. Voor wie: '+v('voorwie'),'   Weet de ander ervan: '+v('toestemming'),'2. Hulp bij: '+v('hulp'),'3. Wat er speelt: '+v('situatie'),'4. Haast: '+v('haast'),'5. Krijgt al hulp van: '+v('alhulp'),'6. Betalen: '+v('betalen'),'7. Bezoek past: '+v('wanneer'),'','Naam: '+v('naam'),'Woonplaats: '+v('woonplaats'),'Telefoon: '+v('telefoon'),'Bellen op: '+v('belmoment')].join('\n');
-document.getElementById('tekst').value=t;document.getElementById('klaar').hidden=false;
-window.location.href='mailto:info@rustiggeregeld.nl?subject='+encodeURIComponent('Kennismaking')+'&body='+encodeURIComponent(t);
-document.getElementById('klaar').scrollIntoView();});
+var d={};for(var i=0;i<VELDEN.length;i++)d[VELDEN[i]]=v(VELDEN[i]);d.duur=Math.round((Date.now()-start)/1000);
+document.getElementById('fout').hidden=true;
+if(!d.naam){fout('Vul bij vraag 5 uw naam in.');return}
+if(!d.telefoon&&!d.email){fout('Vul bij vraag 5 een telefoonnummer of e-mailadres in. Anders kan ik u niet bereiken.');return}
+var knop=document.getElementById('verstuur');knop.disabled=true;knop.textContent='Bezig met versturen';
+function terugval(){var s=function(x){return x||'-'};
+document.getElementById('tekst').value=['Aanvraag gratis kennismaking','','Naam: '+s(d.naam),'Woonplaats: '+s(d.woonplaats),'Telefoon: '+s(d.telefoon),'E-mail: '+s(d.email),'Bellen op: '+s(d.belmoment),'','Voor wie: '+s(d.voorwie),'Weet de ander ervan: '+s(d.toestemming),'Hulp bij: '+s(d.hulp),'Instantie: '+s(d.instantie),'Datum op brief of rekening: '+s(d.datum),'Wat het dringendst is: '+s(d.dringend)].join('\n');
+knop.disabled=false;knop.textContent='Verstuur mijn aanvraag';toon('klaar')}
+fetch('/api/aanvraag',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
+.then(function(r){return r.json().then(function(j){return r.ok&&j&&j.ok})})
+.then(function(ok){if(ok){f.hidden=true;document.getElementById('klaar').hidden=true;toon('gelukt')}else{terugval()}})
+.catch(terugval);});
 document.getElementById('kopieer').addEventListener('click',function(){var t=document.getElementById('tekst');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}this.textContent='Gekopieerd';});
 })();
 </script>
