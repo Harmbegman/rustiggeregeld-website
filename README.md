@@ -2,7 +2,7 @@
 
 Statische website van Rustig geregeld (een dienst van Harmzorg). Geen build-stap: Cloudflare Pages publiceert de bestanden in de hoofdmap.
 
-Zolang de site niet officieel live is, blokkeren `robots.txt` en `<meta name="robots" content="noindex">` zoekmachines.
+De site is sinds 29-12-2026 live en vindbaar. Alleen de pages.dev-adressen staan via `_headers` op noindex.
 
 ## Opbouw (sinds 22-12-2026)
 

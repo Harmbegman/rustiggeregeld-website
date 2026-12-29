@@ -90,7 +90,6 @@ def page(fn, title, desc, body, extra=''):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>{title} | Rustig geregeld</title>
 <meta name="description" content="{desc}">
 <link rel="stylesheet" href="stijl.css">
