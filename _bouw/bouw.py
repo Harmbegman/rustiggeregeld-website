@@ -245,11 +245,61 @@ page('hulp.html', 'Waarmee ik help', 'Hulp bij post, administratie, budgetteren,
 </div>
 </div></section>
 
+<section class="wit"><div class="wrap">
+<h2>Lees verder over uw situatie</h2>
+<div class="keuze twee">
+  <a class="tegel" href="hulp-voor-uw-ouder.html">{I_HART}<strong>Hulp voor uw vader of moeder</strong></a>
+  <a class="tegel" href="na-een-overlijden.html">{I_PAPIER}<strong>Papierwerk na een overlijden</strong></a>
+  <a class="tegel" href="mantelzorgers.html">{I_KLOK}<strong>Hulp voor mantelzorgers</strong></a>
+  <a class="tegel" href="digitale-hulp.html">{I_SLOT}<strong>Hulp met DigiD en digitale zaken</strong></a>
+</div>
+</div></section>
+
 <section class="blauw">{GOLF}<div class="wrap smal">
 <h2>Wat ik niet doe</h2>
 <p>Ik beheer geen geld en regel geen schulden met schuldeisers. Dat doen een bewindvoerder en de gemeente. Ik help u wel graag de weg daarheen te vinden. Ik log nooit in met uw DigiD, pincode of wachtwoord. Ook geef ik geen advies over leningen, verzekeringen of beleggingen.</p>
 </div></section>
 {CTA}''')
+
+# ---------- Vier pagina's per situatie (teksten akkoord Harm 29-12-2026, marketingplan) ----------
+def situatie(fn, title, desc, h1, intro, blokken):
+    body = f'<section class="kop"><div class="wrap smal">\n<h1>{h1}</h1>\n<p class="groot-tekst">{intro}</p>\n</div></section>\n<section class="wit"><div class="wrap smal">\n'
+    body += ''.join(f'<h2>{k}</h2>\n{t}\n' for k, t in blokken)
+    body += '<p><a class="knop" href="kennismaking.html">Vraag een gratis kennismaking aan</a></p>\n</div></section>'
+    page(fn, title, desc, body)
+
+
+situatie('hulp-voor-uw-ouder.html', 'Hulp bij de administratie van uw ouder in Zeist',
+    'Raakt uw vader of moeder het overzicht kwijt? Ik kom bij uw ouder thuis en we pakken post en administratie samen aan.',
+    'Uw vader of moeder raakt het overzicht kwijt. Ik kijk rustig mee.',
+    'De post blijft liggen, een rekening is dubbel betaald of het lukt niet meer op de computer. U wilt helpen, maar u woont verder weg of heeft het druk. Ik kom bij uw ouder thuis en we pakken het samen aan, in het tempo van uw vader of moeder.',
+    [('Zo werkt het', '<p>U vraagt de kennismaking aan en we bellen een kwartier. Daarna spreken we af wat ik ga doen en wat het kost. Bij het eerste bezoek bent u van harte welkom, ook via beeldbellen. Als uw ouder dat goed vindt, krijgt u na elk bezoek een korte update.</p>'),
+     ('Uw ouder beslist', '<p>Uw vader of moeder bepaalt of het bezoek doorgaat en wat ik met u deel. Ik raak geld, bankpas en wachtwoorden nooit aan.</p>'),
+     ('Waar beginnen we?', '<p>Vaak is “Alles op een rij” een goed begin. In 3 uur maken we een overzicht van inkomsten en vaste lasten en kijken we of er toeslagen worden gemist. Dat kost € 225. Is er één duidelijke vraag, dan is een bezoek van 2 uur voor € 150 meestal genoeg.</p>')])
+
+situatie('na-een-overlijden.html', 'Hulp bij papierwerk na een overlijden, regio Zeist',
+    'Na een overlijden komt er veel post. Ik kom bij u thuis, we maken samen één lijst en werken die stap voor stap af.',
+    'Na een overlijden komt er veel post. U hoeft het niet alleen te doen.',
+    'Er moeten dingen worden opgezegd, veranderd en doorgegeven, terwijl uw hoofd er niet naar staat. Ik kom bij u thuis. We maken samen één lijst en werken die stap voor stap af.',
+    [('Waar we samen naar kijken', '<ul>\n<li>verzekeringen, abonnementen en lidmaatschappen</li>\n<li>energie, water, internet en telefoon</li>\n<li>brieven over pensioen, AOW en toeslagen</li>\n<li>rekeningen die nog binnenkomen</li>\n<li>een nieuw overzicht van uw eigen inkomsten en vaste lasten</li>\n</ul>'),
+     ('Wat ik niet doe', '<p>De erfenis en de aangifte regelt u met een notaris of belastingadviseur. Ik zorg dat de papieren die zij nodig hebben bij elkaar liggen.</p>'),
+     ('Wat kost het?', '<p>Een goed begin is een bezoek van 3 uur voor € 225. U bepaalt daarna zelf of ik nog een keer kom.</p>')])
+
+situatie('mantelzorgers.html', 'Hulp bij regelwerk voor mantelzorgers in Zeist',
+    'U zorgt al genoeg. Ik help u met formulieren, aanvragen en het voorbereiden van gesprekken.',
+    'U zorgt al genoeg. Ik help u met het papierwerk.',
+    'Wie voor een ander zorgt, krijgt er formulieren, gesprekken en telefoontjes bij. Ik help u om dat op een rij te zetten, zodat u tijd overhoudt om te zorgen.',
+    [('Waarmee ik help', '<p>We bereiden samen een Wmo-melding en het keukentafelgesprek voor. Als u dat wilt, ga ik mee. Ik help ook bij een aanvraag voor langdurige zorg, een budgetplan voor een pgb of een overzicht van wie in de familie wat doet.</p>'),
+     ('Kijk ook naar gratis hulp', '<p>Het Steunpunt Mantelzorg Zeist denkt met u mee: 030 692 53 19. Werkt u naast uw mantelzorg, vraag dan uw werkgever of hij mijn hulp vergoedt.</p>'),
+     ('Wat kost het?', '<p>Een bezoek van 2 uur kost € 150. De kennismaking is gratis.</p>')])
+
+situatie('digitale-hulp.html', 'Hulp aan huis met DigiD en online formulieren in Zeist',
+    'Alles moet online. Ik kom bij u thuis en we doen het samen op uw eigen computer, tablet of telefoon.',
+    'Alles moet online. Ik leg het rustig uit, bij u aan tafel.',
+    'DigiD aanvragen, een formulier invullen of veilig bankieren: het gaat vaak net te snel. Ik kom bij u thuis en we doen het samen op uw eigen computer, tablet of telefoon. U logt zelf in en ik kijk mee.',
+    [('Is dit bericht echt?', '<p>We oefenen hoe u een nepbericht herkent en wat u doet als u twijfelt. U krijgt de stappen op papier.</p>'),
+     ('Kijk ook naar gratis hulp', '<p>Heeft u één korte vraag? Bij de Bibliotheek Zeist, Markt 1, is een gratis digitaal spreekuur zonder afspraak. Wilt u liever thuis hulp met meer tijd, dan kom ik graag.</p>'),
+     ('Wat kost het?', '<p>Een bezoek van 2 uur kost € 150. De kennismaking is gratis.</p>')])
 
 # ---------- Prijzen ----------
 page('prijzen.html', 'Prijzen', 'Vaste prijzen voor hulp aan huis: één zaak regelen € 150, alles op een rij € 225. Vooraf duidelijk wat u krijgt.', f'''
