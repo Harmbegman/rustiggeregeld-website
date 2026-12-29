@@ -110,7 +110,7 @@ def page(fn, title, desc, body, extra=''):
 <footer>
   <div class="wrap">
     <p><strong>Rustig geregeld</strong> is een dienst van Harmzorg · Harm Begeman · Melis Stokestraat 20, 3702 BM Zeist · KvK 93595050 · Btw-id NL005033805B66</p>
-    <p><a href="mailto:info@rustiggeregeld.nl">info@rustiggeregeld.nl</a> · <a href="voorwaarden.html">Algemene voorwaarden</a> · <a href="privacy.html">Privacyverklaring</a></p>
+    <p><a href="tel:+31618097959">06 18 09 79 59</a> · <a href="mailto:info@rustiggeregeld.nl">info@rustiggeregeld.nl</a> · <a href="voorwaarden.html">Algemene voorwaarden</a> · <a href="privacy.html">Privacyverklaring</a></p>
   </div>
 </footer>
 <script>
@@ -370,7 +370,7 @@ page('contact.html', 'Contact', 'Vraag een gratis kennismaking aan bij Rustig ge
 <div>
 <h2>Of stuur een mail</h2>
 <p><a class="groot-link" href="mailto:info@rustiggeregeld.nl?subject=Kennismaking">info@rustiggeregeld.nl</a></p>
-<p>U krijgt binnen twee werkdagen antwoord. Wilt u liever bellen? Zet dan uw telefoonnummer en een handig moment in de mail. Ik bel u terug. Neemt u contact op namens uw vader of moeder? Ook dan hoor ik graag van u.</p>
+<p>U krijgt binnen twee werkdagen antwoord. Wilt u liever bellen? Dat kan op <a href="tel:+31618097959">06 18 09 79 59</a>. Neem ik niet op, spreek dan gerust een bericht in. Ik bel u terug. Neemt u contact op namens uw vader of moeder? Ook dan hoor ik graag van u.</p>
 <p class="klein">Stuur bij het eerste contact geen brieven, foto's van documenten, wachtwoorden of medische gegevens mee.</p>
 </div>
 </div></section>
