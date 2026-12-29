@@ -89,7 +89,7 @@ LD = '{"@context": "https://schema.org", "@type": "ProfessionalService", "name":
 def page(fn, title, desc, body, extra=''):
     nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == fn else ""}>{t}</a>' for h, t in NAV)
     canon = 'https://rustiggeregeld.nl/' + ('' if fn == 'index.html' else fn[:-5])
-    ld = ('<script type="application/ld+json">' + LD + '</script>\n') if fn == 'index.html' else ''
+    ld = ('<meta name="msvalidate.01" content="4E211EB7C048704A1B581377A7675A27">\n<script type="application/ld+json">' + LD + '</script>\n') if fn == 'index.html' else ''
     html = f'''<!DOCTYPE html>
 <html lang="nl">
 <head>
